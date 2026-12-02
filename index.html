@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 04 — Teste de Software: regressão e teste paralelo</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/devcode.css">
 <style>
   :root { --acento:#D7141D; --acento2:#0A8A94; --verde:#1f9d55; }
   .slide > p, .slide > h1, .slide > figure { margin:0; }
@@ -171,7 +172,7 @@
   #comparador tr.igual td.st { color:var(--verde); }
   #comparador .lado { left:1140px; top:258px; width:364px; }
   #comparador .lado .btn { width:100%; margin-top:6px; }
-  #comparador .veredito { left:96px; top:710px; width:1408px; font:500 24px/1.35 var(--txt); color:var(--tinta2); }
+  #comparador .veredito { left:96px; top:700px; width:1010px; font:500 24px/1.35 var(--txt); color:var(--tinta2); }
 
   /* tabela resumo */
   #resumo table { left:96px; top:262px; width:1408px; border-collapse:separate; border-spacing:0; background:var(--branco); box-shadow:var(--sombra); font:500 23px/1.3 var(--txt); }
@@ -184,6 +185,39 @@
   #pratica .lista li { font-size:24px; padding:12px 0 12px 34px; }
   #pratica .code { left:900px; top:265px; width:604px; font-size:20px; line-height:1.5; }
 
+  .dcbox { position:absolute; }
+  #simulador .dcbox { left:96px; top:252px; width:1000px; height:520px; }
+  #simulador .ctrl2 { left:1130px; top:262px; width:374px; display:flex; flex-direction:column; gap:12px; }
+  #simulador .ctrl2 .btn { width:100%; }
+  #simulador .msg { left:1130px; top:548px; width:374px; font:500 19px/1.35 var(--txt); }
+  #organizar .dcbox { left:96px; top:250px; width:860px; height:545px; }
+  #organizar .dc .dc-row { padding:1px 4px; } #organizar .dc .dc-row > span { min-height:28px; padding:4px 7px; } #organizar .dc .dc-main { gap:3px; }
+  #organizar .cmds { left:990px; top:258px; width:514px; display:flex; flex-direction:column; gap:12px; }
+  #organizar .cmd { padding:14px 20px; border-radius:12px; background:var(--branco); border:2px solid var(--linha); }
+  #organizar .cmd b.t { font:700 22px/1.2 var(--txt); color:var(--acento2); }
+  #organizar .cmd p { margin:6px 0 0; font:500 20px/1.35 var(--txt); color:var(--tinta2); }
+  #relatorio .rel { left:96px; top:252px; width:900px; height:500px; background:#fff; border:1px solid var(--linha); border-radius:14px; box-shadow:var(--sombra); padding:22px 26px; font:500 18px/1.3 "Segoe UI", sans-serif; overflow:hidden; }
+  #relatorio .rel h4 { margin:0 0 14px; font:800 26px/1 "Segoe UI", sans-serif; }
+  #relatorio .rel .met { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+  #relatorio .rel .met div { background:#f6f6f1; border-radius:10px; padding:12px; text-align:center; color:var(--cinza); font-size:15px; }
+  #relatorio .rel .met b { display:block; font:800 30px/1.1 "Segoe UI", sans-serif; color:var(--tinta); }
+  #relatorio .rel .met .f b { color:#d7141d; } #relatorio .rel .met .p b { color:#1f9d55; }
+  #relatorio .rel .barra { display:flex; height:14px; border-radius:7px; overflow:hidden; margin:14px 0; background:#eee; }
+  #relatorio .rel .barra i { display:block; height:100%; width:0; transition:width 1.2s var(--ease); }
+  #relatorio .rel .barra .bp { background:#1f9d55; } #relatorio .rel .barra .bf { background:#d7141d; }
+  #relatorio .rel table { width:100%; border-collapse:collapse; font-size:16px; }
+  #relatorio .rel td, #relatorio .rel th { text-align:left; padding:7px 8px; border-bottom:1px solid #eee; }
+  #relatorio .rel tr.falhou td { background:#fff0f0; } #relatorio .rel tr.falhou td:last-child { color:#b42335; font-weight:700; }
+  #relatorio .rel .cap { margin-top:10px; display:flex; gap:12px; align-items:flex-start; }
+  #relatorio .rel .cap .shot { width:220px; height:110px; flex:none; border-radius:8px; border:1px solid #ddd; background:linear-gradient(#fff 0 22%, #f1f1ec 22%); position:relative; }
+  #relatorio .rel .cap .shot::after { content:"14,0  Aprovado"; position:absolute; left:16px; top:48px; font:800 20px/1 "Segoe UI", sans-serif; color:#C8102E; }
+  #relatorio .rel pre { margin:0; font:600 14px/1.4 ui-monospace, Consolas, monospace; color:#b42335; white-space:pre-wrap; }
+  #relatorio .lado { left:1030px; top:262px; width:406px; }
+  #relatorio .rodape { left:1030px; top:600px; width:440px; font:500 22px/1.4 var(--txt); }
+  #indep .dcbox { top:298px; width:660px; height:400px; }
+  #indep .dcbox.a { left:96px; } #indep .dcbox.b { left:844px; }
+  #comparador .lado .dica { font:600 18px/1.35 var(--txt); color:var(--acento2); margin:8px 0 0; }
+  #pratica .dcbox { left:860px; top:252px; width:644px; height:530px; }
   #fim h1 { left:96px; top:240px; width:1300px; font-size:126px; }
   #fim .prox { left:100px; top:730px; font:600 30px/1.3 var(--txt); color:var(--tinta2); }
 </style>
@@ -198,7 +232,7 @@
     <div class="olho en" style="--d:100">// TESTE DE SOFTWARE · AULA 04</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>REGRESSÃO</span><span class="en" style="--d:300">E TESTE</span><span class="en destaque" style="--d:420">PARALELO</span></h1>
     <p class="sub en" style="--d:600">Como garantir que o que funcionava ontem continua funcionando hoje.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; pytest -m regressao -n auto</div>
+    <div class="term en term-cursor" style="--d:800">● Executar tudo · suíte Regressão</div>
   </section>
 
   <!-- 2 REVISAO -->
@@ -244,16 +278,15 @@
 
   <!-- 6 SIMULADOR -->
   <section class="slide" id="simulador" data-nome="Simulador de regressão">
-    <header class="cab"><span class="cod">// simulação</span><h2 class="tit enx">Veja uma regressão nascer</h2></header>
-<pre class="code en" style="--d:200" id="simCodigo"></pre>
-    <div class="suite en" style="--d:300" id="simSuite"></div>
-    <div class="ctrls en" style="--d:400">
-      <button class="btn at" data-ver="v1">v1 · original</button>
-      <button class="btn" data-ver="v2">v2 · nova regra</button>
-      <button class="btn" data-ver="v3">v3 · corrigida</button>
-      <button class="btn run" id="simRodar">▶ Rodar suíte</button>
+    <header class="cab"><span class="cod">// simulação · Escola Nota10</span><h2 class="tit enx">Veja uma regressão nascer</h2></header>
+    <div class="dcbox en" style="--d:200" id="dcSim"></div>
+    <div class="ctrl2 en" style="--d:300">
+      <button class="btn at" data-ver="v1">URL base: v1 · original</button>
+      <button class="btn" data-ver="v2">URL base: v2 · nova regra</button>
+      <button class="btn" data-ver="v3">URL base: v3 · corrigida</button>
+      <button class="btn run" id="simRodar">▶ Executar tudo</button>
     </div>
-    <p class="msg" id="simMsg">Escolha uma versão e rode a suíte de testes.</p>
+    <p class="msg" id="simMsg">A v2 traz uma regra nova: média de 4 a 5,9 = Recuperação. Rode a suíte de regressão em cada versão.</p>
   </section>
 
   <!-- 7 QUANDO -->
@@ -263,7 +296,7 @@
       <div class="card canto pop" style="--d:100"><div class="icw" data-ic="ok"></div><h3>Após corrigir bug</h3><p>Junto com o reteste.</p></div>
       <div class="card canto pop" style="--d:200"><div class="icw" data-ic="foguete"></div><h3>Nova funcionalidade</h3><p>Antes de juntar na branch principal.</p></div>
       <div class="card canto pop" style="--d:300"><div class="icw" data-ic="caneta"></div><h3>Refatoração</h3><p>Prova que o comportamento não mudou.</p></div>
-      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="pasta"></div><h3>Atualizar dependência</h3><p>Nova versão do Flask, do banco, do Python…</p></div>
+      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="pasta"></div><h3>Atualizar algo de fora</h3><p>Nova versão do navegador, do banco, de uma biblioteca…</p></div>
       <div class="card canto pop" style="--d:500"><div class="icw" data-ic="nuvem"></div><h3>Mudar configuração</h3><p>Servidor, variável de ambiente, infraestrutura.</p></div>
       <div class="card canto pop" style="--d:600"><div class="icw" data-ic="selo"></div><h3>Antes de cada release</h3><p>A última rede de proteção antes do usuário.</p></div>
     </div>
@@ -316,62 +349,45 @@
     ]'></div>
   </section>
 
-  <!-- 11 MARCADORES -->
-  <section class="slide" id="marcadores" data-nome="Suíte de regressão no pytest">
-    <header class="cab"><span class="cod">// pytest</span><h2 class="tit enx">Organizando a suíte</h2></header>
-<pre class="code en" style="--d:200"><span class="k">import</span> pytest
-
-@pytest.mark.smoke
-<span class="k">def</span> <span class="f">test_app_responde</span>(cliente):
-    <span class="k">assert</span> cliente.get(<span class="s">"/"</span>).status_code == <span class="n">200</span>
-
-@pytest.mark.regressao
-<span class="k">def</span> <span class="f">test_media_seis_aprova</span>():   <span class="c"># bug antigo!</span>
-    <span class="k">assert</span> situacao(<span class="n">6</span>) == <span class="s">"Aprovado"</span>
-
-<span class="c"># pytest.ini</span>
-[pytest]
-markers =
-    smoke: checagem rápida
-    regressao: bugs que já aconteceram</pre>
+  <!-- 11 ORGANIZAR -->
+  <section class="slide" id="organizar" data-nome="Organizando as suítes">
+    <header class="cab"><span class="cod">// DEV CODE</span><h2 class="tit enx">Organizando a regressão</h2></header>
+    <div class="dcbox en" style="--d:200" id="dcOrg"></div>
     <div class="cmds">
-      <div class="cmd" data-s="1"><code>pytest -m smoke</code><p>Roda só os marcados como smoke.</p></div>
-      <div class="cmd" data-s="2"><code>pytest -m regressao</code><p>Roda a suíte de regressão.</p></div>
-      <div class="cmd" data-s="3"><code>pytest --lf</code><p>Roda só os que falharam na última vez.</p></div>
-      <div class="cmd" data-s="4"><code>pytest -k media</code><p>Roda os testes com “media” no nome.</p></div>
+      <div class="cmd" data-s="1"><b class="t">Suíte Smoke</b><p>3 ou 4 casos rápidos: o site abre, o login funciona. Roda primeiro.</p></div>
+      <div class="cmd" data-s="2"><b class="t">Suíte Regressão</b><p>Um caso para cada bug que já aconteceu. Ele nunca pode voltar.</p></div>
+      <div class="cmd" data-s="3"><b class="t">Executar caso · suíte · tudo</b><p>Do menor ao maior. Antes de entregar: <b>Executar tudo</b>.</p></div>
+      <div class="cmd" data-s="4"><b class="t">Pular</b><p>Marca uma etapa para não rodar agora — sem apagar.</p></div>
     </div>
   </section>
 
-  <!-- 12 CI -->
-  <section class="slide" id="ci" data-nome="Integração contínua">
-    <header class="cab"><span class="cod">// automação · GitHub Actions</span><h2 class="tit enx">Regressão no piloto automático</h2></header>
-    <figure class="foto zoom" style="--d:200"><img src="img/esteira.png" alt="" class="img-fallback"><span class="tag">a cada push</span></figure>
-<pre class="code en" style="--d:300"><span class="c"># .github/workflows/testes.yml</span>
-<span class="k">name:</span> testes
-<span class="k">on:</span> [push, pull_request]
-<span class="k">jobs:</span>
-  <span class="k">testes:</span>
-    <span class="k">runs-on:</span> ubuntu-latest
-    <span class="k">steps:</span>
-      - <span class="k">uses:</span> actions/checkout@v4
-      - <span class="k">uses:</span> actions/setup-python@v5
-        <span class="k">with:</span> { python-version: <span class="s">"3.12"</span> }
-      - <span class="k">run:</span> pip install -r requirements.txt pytest
-      - <span class="k">run:</span> pytest</pre>
-    <p class="rodape" data-s="1">🤖 Toda alteração dispara a suíte. Quebrou? O pull request fica vermelho antes de chegar ao usuário.</p>
+  <!-- 12 RELATORIO -->
+  <section class="slide" id="relatorio" data-nome="O relatório">
+    <header class="cab"><span class="cod">// relatorios/relatorio-AAAA-MM-DD_HH-mm-ss.html</span><h2 class="tit enx">O relatório da execução</h2></header>
+    <div class="rel en" style="--d:200">
+      <h4>Relatório de execução</h4>
+      <div class="met"><div><b>42</b>etapas</div><div class="p"><b>40</b>passou</div><div class="f"><b>1</b>falhou</div><div><b>1</b>pulou</div><div><b>18.420 ms</b>duração</div></div>
+      <div class="barra"><i class="bp" id="relP"></i><i class="bf" id="relF"></i></div>
+      <table><thead><tr><th>Etapa</th><th>Comando</th><th>Alvo</th><th>Valor</th><th>Resultado</th></tr></thead><tbody>
+        <tr><td>5</td><td>click</td><td>id=calcular</td><td></td><td>passou</td></tr>
+        <tr class="falhou"><td>6</td><td>assertText</td><td>id=resultado</td><td>Média: 6,0</td><td>falhou</td></tr></tbody></table>
+      <div class="cap"><div class="shot"></div><pre>Texto diferente. Esperado: "Média: 6,0"; encontrado: "Média: 14,0".</pre></div>
+    </div>
+    <div class="lado card canto enr" style="--d:400"><div class="icw" data-ic="olho"></div><h3>Evidência</h3><p>Cada falha vem com a <b>mensagem em português</b> e uma <b>captura da tela</b> no momento do erro.</p></div>
+    <p class="rodape" data-s="1">🔁 Rotina da dupla: <b>Executar tudo</b> → abrir o relatório → só depois clicar em <b>Enviar</b> (git).</p>
   </section>
 
   <!-- 13 FLAKY -->
   <section class="slide" id="flaky" data-nome="Testes instáveis">
     <header class="cab"><span class="cod">// inimigo da regressão</span><h2 class="tit enx">Testes instáveis (flaky)</h2></header>
     <div class="grade4">
-      <div class="card canto" data-s="1"><div class="icw" data-ic="relogio"></div><h3>Tempo</h3><p><code>sleep(2)</code>, data e hora atual, fuso horário.</p></div>
-      <div class="card canto" data-s="2"><div class="icw" data-ic="repete"></div><h3>Ordem</h3><p>Um teste depende do que outro deixou no banco.</p></div>
-      <div class="card canto" data-s="3"><div class="icw" data-ic="nuvem"></div><h3>Rede</h3><p>API externa lenta ou fora do ar.</p></div>
-      <div class="card canto" data-s="4"><div class="icw" data-ic="raio"></div><h3>Aleatório</h3><p><code>random</code> sem semente fixa.</p></div>
+      <div class="card canto" data-s="1"><div class="icw" data-ic="relogio"></div><h3>Pausa fixa</h3><p><b>Pausar 2000 ms</b> esperando a página. Às vezes ela demora 2,5 s.</p></div>
+      <div class="card canto" data-s="2"><div class="icw" data-ic="repete"></div><h3>Ordem</h3><p>Um caso depende do login ou da lista de outro caso.</p></div>
+      <div class="card canto" data-s="3"><div class="icw" data-ic="nuvem"></div><h3>Rede</h3><p>Site lento ou internet do laboratório instável.</p></div>
+      <div class="card canto" data-s="4"><div class="icw" data-ic="codigo"></div><h3>Localizador frágil</h3><p><code>xpath=/html/body/div[2]…</code> quebra com qualquer mudança.</p></div>
     </div>
     <div class="moeda en" style="--d:400"><button class="btn run" id="btnFlaky">▶ Rodar 10×</button><div class="bolas" id="bolasFlaky"></div><p id="txtFlaky">Mesmo código, mesmo teste…</p></div>
-    <p class="trat" data-s="5">🧹 Tratamento: isole o teste, corrija a causa (dublês, semente, espera por condição) — não fique só rodando de novo até passar.</p>
+    <p class="trat" data-s="5">🧹 Tratamento: troque Pausar por <b>Aguardar elemento</b>, use <b>id=</b>, faça cada caso independente — não fique só rodando de novo até passar.</p>
   </section>
 
   <!-- 14 IMPACTO -->
@@ -390,33 +406,17 @@ markers =
       <button class="btn" data-w="1">1 worker</button>
       <button class="btn" data-w="4">4 workers</button>
     </div>
-    <p class="cmd en" style="--d:400">No pytest: <code>pip install pytest-xdist</code> e depois <code>pytest -n auto</code> — um processo por núcleo da CPU.</p>
+    <p class="cmd en" style="--d:400">No mercado: o <b>Selenium Grid</b> roda os testes em várias máquinas e navegadores ao mesmo tempo. O DEV CODE roda <b>um caso por vez</b>, em ordem.</p>
   </section>
 
   <!-- 16 INDEPENDENCIA -->
   <section class="slide" id="indep" data-nome="Requisito: independência">
-    <header class="cab"><span class="cod">// FIRST · o “I”</span><h2 class="tit enx">Paralelo exige independência</h2></header>
-    <div class="rot a en" style="--d:150">✗ DEPENDENTES</div>
-    <div class="rot b en" style="--d:250">✓ INDEPENDENTES</div>
-<pre class="code ruim enx" style="--d:200">alunos = []          <span class="c"># estado global!</span>
-
-<span class="k">def</span> <span class="f">test_cadastrar</span>():
-    alunos.append(<span class="s">"Ana"</span>)
-    <span class="k">assert</span> <span class="f">len</span>(alunos) == <span class="n">1</span>
-
-<span class="k">def</span> <span class="f">test_listar</span>():
-    <span class="k">assert</span> alunos == [<span class="s">"Ana"</span>]  <span class="c"># depende do outro</span></pre>
-<pre class="code bom enr" style="--d:300">@pytest.fixture
-<span class="k">def</span> <span class="f">alunos</span>():
-    <span class="k">return</span> [<span class="s">"Ana"</span>]      <span class="c"># cada teste ganha o seu</span>
-
-<span class="k">def</span> <span class="f">test_cadastrar</span>(alunos):
-    alunos.append(<span class="s">"Bia"</span>)
-    <span class="k">assert</span> <span class="f">len</span>(alunos) == <span class="n">2</span>
-
-<span class="k">def</span> <span class="f">test_listar</span>(alunos):
-    <span class="k">assert</span> alunos == [<span class="s">"Ana"</span>]</pre>
-    <p class="rodape" data-s="1">⚠️ Em paralelo, a ordem muda a cada execução. Teste que depende de outro vira teste instável.</p>
+    <header class="cab"><span class="cod">// FIRST · o “I”</span><h2 class="tit enx">Casos independentes</h2></header>
+    <div class="rot a en" style="--d:150">✗ DEPENDE DO CASO ANTERIOR</div>
+    <div class="rot b en" style="--d:250">✓ FAZ O PRÓPRIO LOGIN</div>
+    <div class="dcbox compacto a enx" style="--d:200" id="dcDep"></div>
+    <div class="dcbox compacto b enr" style="--d:300" id="dcInd"></div>
+    <p class="rodape" data-s="1">⚠️ No DEV CODE os casos de uma execução <b>compartilham a sessão do navegador</b>: o caso da esquerda só passa porque outro fez login antes. Rode-o sozinho (ou em outra ordem) e ele falha.</p>
   </section>
 
   <!-- 17 SISTEMAS -->
@@ -428,7 +428,7 @@ markers =
       <li data-s="2">Exemplos: folha de pagamento, notas, cálculo de impostos</li>
       <li data-s="3">Diferença = bug no novo… <b>ou</b> no antigo!</li>
       <li data-s="4">Custo: manter dois sistemas e conferir resultados</li>
-      <li data-s="5">Termina quando a confiança no novo é suficiente</li>
+      <li data-s="5">No DEV CODE: mesma suíte, só troque a <b>URL base</b></li>
     </ul>
     <figure class="foto zoom" style="--d:250"><img src="img/paralelo.png" alt="" class="img-fallback"><span class="tag">mesma entrada, mesma saída?</span></figure>
   </section>
@@ -440,7 +440,7 @@ markers =
       <thead><tr><th>Notas</th><th>Antigo</th><th>Novo</th><th>Status</th></tr></thead>
       <tbody id="tabComp"></tbody>
     </table>
-    <div class="lado card canto en" style="--d:300"><div class="icw" data-ic="olho"></div><h3>Migração do boletim</h3><p>O sistema novo foi reescrito do zero. Rodamos os dois com as notas reais da turma.</p><button class="btn run" id="btnComparar">⚖ Comparar</button></div>
+    <div class="lado card canto en" style="--d:300"><div class="icw" data-ic="olho"></div><h3>Migração do boletim</h3><p>Mesmas notas no <b>/antigo/</b> e no <b>/novo/</b> do Escola Nota10.</p><button class="btn run" id="btnComparar">⚖ Comparar</button><p class="dica">No DEV CODE: rode a suíte com cada URL base e compare os dois relatórios.</p></div>
     <p class="veredito" id="veredito">Clique em comparar e discuta: onde está o bug — no novo ou no antigo?</p>
   </section>
 
@@ -450,9 +450,9 @@ markers =
     <table>
       <thead><tr><th>Técnica</th><th>Pergunta</th><th>Como</th><th>Quando</th></tr></thead>
       <tbody>
-        <tr data-s="1"><td>Regressão</td><td>A mudança quebrou o que funcionava?</td><td>Suíte automatizada, seleção por risco/impacto</td><td>Toda mudança · antes do release</td></tr>
-        <tr data-s="2"><td>Execução paralela</td><td>Dá para rodar mais rápido?</td><td>Vários workers: <code>pytest -n auto</code>, matrix de CI</td><td>Suítes grandes e lentas</td></tr>
-        <tr data-s="3"><td>Paralelo de sistemas</td><td>O novo faz igual ao antigo?</td><td>Mesmas entradas nos dois, comparar saídas</td><td>Migração de sistema legado</td></tr>
+        <tr data-s="1"><td>Regressão</td><td>A mudança quebrou o que funcionava?</td><td>Suítes Smoke e Regressão no DEV CODE, Executar tudo</td><td>Toda mudança · antes de Enviar</td></tr>
+        <tr data-s="2"><td>Execução paralela</td><td>Dá para rodar mais rápido?</td><td>Vários navegadores ao mesmo tempo (Selenium Grid)</td><td>Suítes grandes e lentas</td></tr>
+        <tr data-s="3"><td>Paralelo de sistemas</td><td>O novo faz igual ao antigo?</td><td>Mesma suíte, trocando a URL base; comparar relatórios</td><td>Migração de sistema legado</td></tr>
       </tbody>
     </table>
   </section>
@@ -462,34 +462,25 @@ markers =
     <header class="cab"><span class="cod">// quiz final</span><h2 class="tit enx">Desafio final</h2></header>
     <span class="badge-quiz pop">FINAL</span>
     <div class="quizbox en" style="--d:200" data-quiz='[
-      {"p":"Qual comando do pytest roda os testes em paralelo (com pytest-xdist)?","o":["pytest --lf","pytest -n auto","pytest -m smoke","pytest -k paralelo"],"c":1,"e":"-n auto cria um worker por núcleo da CPU."},
+      {"p":"Para fazer o teste paralelo do sistema antigo × novo no DEV CODE, eu…","o":["Apago os casos e gravo de novo","Rodo a mesma suíte trocando só a URL base","Uso o botão Pular","Edito o relatório"],"c":1,"e":"Mesmas entradas nos dois sistemas: só muda a URL base."},
       {"p":"Um teste passa às vezes e falha às vezes, sem mudança no código. Ele é…","o":["Um teste de regressão","Um teste instável (flaky)","Um smoke test","Um teste beta"],"c":1,"e":"Flaky: resultado não determinístico. Corrija a causa."},
       {"p":"A prefeitura roda a folha nova e a antiga juntas por 3 meses e compara. Isso é…","o":["Teste paralelo de sistemas","Teste unitário","Teste de estresse","Reteste"],"c":0,"e":"Mesmas entradas em dois sistemas, comparando saídas."},
-      {"p":"Por que testes precisam ser independentes para rodar em paralelo?","o":["Para ficarem bonitos","Porque a ordem de execução muda","Porque o xdist exige nomes diferentes","Não precisam"],"c":1,"e":"Em paralelo não há ordem garantida."},
-      {"p":"Onde a suíte de regressão deveria rodar automaticamente?","o":["Só no computador do professor","Na integração contínua, a cada push/PR","Só no dia do release","Em produção, com usuários"],"c":1,"e":"CI roda a suíte a cada alteração e barra o que quebrou."}
+      {"p":"Um caso só passa quando roda depois do caso de login. O problema é…","o":["Falta de independência entre casos","O Edge","A URL base","Nenhum, está certo"],"c":0,"e":"Os casos compartilham a sessão: cada caso deve preparar o próprio cenário."},
+      {"p":"Quando a dupla deve rodar “Executar tudo”?","o":["Só no fim do semestre","Antes de cada Enviar, depois de qualquer mudança","Nunca, é lento","Só quando o professor pedir"],"c":1,"e":"Regressão é rotina: mudou, roda tudo e confere o relatório."}
     ]'></div>
   </section>
 
   <!-- 21 PRATICA -->
   <section class="slide" id="pratica" data-nome="Mão na massa">
-    <header class="cab"><span class="cod">// prática · 90 min</span><h2 class="tit enx">Mão na massa: rede de proteção</h2></header>
-    <ul class="lista">
-      <li data-s="1">Peguem os testes da Aula 02 e marquem <b>smoke</b> e <b>regressao</b></li>
-      <li data-s="2">Para cada bug já corrigido, criem um teste de regressão</li>
-      <li data-s="3">Meçam o tempo: <code>pytest</code> × <code>pytest -n auto</code></li>
-      <li data-s="4">Subam no GitHub com o workflow de testes</li>
-      <li data-s="5">Desafio: uma dupla “quebra” o código da outra — o CI pega? 🕵️</li>
+    <header class="cab"><span class="cod">// prática · 90 min · DEV CODE</span><h2 class="tit enx">Mão na massa: rede de proteção</h2></header>
+    <ul class="lista" style="width:720px">
+      <li data-s="1">Criem as suítes <b>Smoke</b> e <b>Regressão</b> (URL base <b>v1</b>)</li>
+      <li data-s="2">Um caso de regressão para cada bug que vocês acharam no <b>bugado</b></li>
+      <li data-s="3"><b>Executar tudo</b> na v1, v2 e v3: anotem o que muda no relatório</li>
+      <li data-s="4">Teste paralelo: a suíte da média no <b>/antigo/</b> e no <b>/novo/</b></li>
+      <li data-s="5">Desafio: achar o caso que só passa por causa de outro 🕵️</li>
     </ul>
-<pre class="code en" style="--d:300"><span class="c"># terminal</span>
-pip install pytest pytest-xdist
-
-pytest -m smoke          <span class="c"># 1 s</span>
-pytest -m regressao      <span class="c"># suíte</span>
-pytest --durations=5     <span class="c"># os mais lentos</span>
-pytest -n auto           <span class="c"># paralelo</span>
-
-git add . &amp;&amp; git commit -m <span class="s">"testes"</span>
-git push                 <span class="c"># CI roda sozinho</span></pre>
+    <div class="dcbox compacto en" style="--d:300" id="dcPratica"></div>
   </section>
 
   <!-- 22 FIM -->
@@ -500,6 +491,7 @@ git push                 <span class="c"># CI roda sozinho</span></pre>
 
 </div>
 <script src="deck/deck.js?v=2"></script>
+<script src="deck/devcode.js"></script>
 <script>
   function confete(n = 60) {
     const cores = ["#D7141D", "#0A8A94", "#1a1a1a", "#C26A00"];
@@ -550,53 +542,45 @@ git push                 <span class="c"># CI roda sozinho</span></pre>
     render();
   });
 
-  /* Simulador de regressão */
-  const K = s => `<span class="k">${s}</span>`, F = s => `<span class="f">${s}</span>`, N = s => `<span class="n">${s}</span>`, S = s => `<span class="s">${s}</span>`, C = s => `<span class="c">${s}</span>`;
-  const VERS = {
-    v1: { cod: `${K("def")} ${F("situacao")}(media):
-    ${K("if")} media &gt;= ${N(6)}:
-        ${K("return")} ${S('"Aprovado"')}
-    ${K("return")} ${S('"Reprovado"')}`,
-          res: [1,1,1,1,1,1], msg: "✅ v1: todos os testes passam. Esta é a nossa linha de base." },
-    v2: { cod: `${K("def")} ${F("situacao")}(media):
-<span class="novo">    ${K("if")} media &gt;= ${N(4)}:            ${C("# NOVA: recuperação")}
-        ${K("return")} ${S('"Recuperação"')}</span>
-    ${K("if")} media &gt;= ${N(6)}:
-        ${K("return")} ${S('"Aprovado"')}
-    ${K("return")} ${S('"Reprovado"')}`,
-          res: [0,0,1,1,1,1], msg: "💥 <b>Regressão!</b> A regra nova de recuperação foi colocada ANTES da de aprovação. Agora quem tirou 6 ou 10 cai em recuperação. A funcionalidade nova passou — mas quebrou duas que já funcionavam." },
-    v3: { cod: `${K("def")} ${F("situacao")}(media):
-    ${K("if")} media &gt;= ${N(6)}:
-        ${K("return")} ${S('"Aprovado"')}
-<span class="fix">    ${K("if")} media &gt;= ${N(4)}:            ${C("# ordem corrigida")}
-        ${K("return")} ${S('"Recuperação"')}</span>
-    ${K("return")} ${S('"Reprovado"')}`,
-          res: [1,1,1,1,1,1], msg: "🏆 <b>v3:</b> ordem corrigida. A regra nova funciona e as antigas continuam passando. Foi a suíte de regressão que pegou o problema antes do boletim sair." }
+  /* DEV CODE */
+  const SITE = "https://lais666.github.io/tsf-site-pratica";
+  /* Simulador de regressão: mesma suíte em v1, v2 e v3 */
+  const CASOS_REG = ["6 aprova", "10 aprova", "2 reprova", "Nota 11 dá erro", "Nota em texto dá erro"];
+  const RES_VER = {
+    v1: { casos: CASOS_REG, ok: [1, 1, 1, 1, 1], msg: "✅ v1: todos os casos passam. Essa é a linha de base." },
+    v2: { casos: [...CASOS_REG, "5 → Recuperação (novo)"], ok: [0, 0, 1, 1, 1, 1], msg: "💥 <b>Regressão!</b> O caso novo passou, mas “6 aprova” e “10 aprova” quebraram: a regra de recuperação foi colocada ANTES da de aprovação. Mensagem: <code>Texto diferente. Esperado: \"Aprovado\"; encontrado: \"Recuperação\".</code>" },
+    v3: { casos: [...CASOS_REG, "5 → Recuperação (novo)"], ok: [1, 1, 1, 1, 1, 1], msg: "🏆 <b>v3:</b> ordem corrigida. A regra nova funciona e as antigas continuam passando." }
   };
-  const TESTES = ["test_seis_aprova", "test_dez_aprova", "test_dois_reprova", "test_cinco_recuperacao", "test_nota_invalida", "test_nota_texto"];
-  const suite = document.getElementById("simSuite");
-  suite.innerHTML = TESTES.map((t, i) => `<div class="t" data-i="${i}"><i></i>${t}<span class="tag">${i === 3 ? "NOVO" : "ANTIGO"}</span></div>`).join("");
-  let ver = "v1", simT = [];
-  function mostraVer() {
-    document.getElementById("simCodigo").innerHTML = VERS[ver].cod;
-    suite.querySelectorAll(".t").forEach(t => t.classList.remove("ok", "x"));
-    document.getElementById("simMsg").textContent = "Código alterado. Rode a suíte!";
-  }
-  mostraVer(); document.getElementById("simMsg").textContent = "Escolha uma versão e rode a suíte de testes.";
+  const ETAPAS_6 = [["Abrir página", "componente-media.html", ""], ["Digitar", "id=n1", "6"], ["Digitar", "id=n2", "6"], ["Digitar", "id=n3", "6"], ["Clicar", "id=calcular", ""], ["Verificar texto", "id=situacao", "Aprovado"]];
+  const dcSim = document.getElementById("dcSim");
+  let ver = "v1";
+  function montaSim() { DC.montar(dcSim, { url: SITE + "/" + ver + "/", suites: [{ nome: "Regressão", casos: RES_VER[ver].casos }, { nome: "Smoke", casos: ["Site abre", "Login válido"] }], caso: "6 aprova", etapas: ETAPAS_6 }); }
+  montaSim();
   document.querySelectorAll("#simulador [data-ver]").forEach(b => b.onclick = e => {
-    pare(e); ver = b.dataset.ver;
+    e.stopPropagation(); ver = b.dataset.ver;
     document.querySelectorAll("#simulador [data-ver]").forEach(x => x.classList.toggle("at", x === b));
-    simT.forEach(clearTimeout); mostraVer();
+    montaSim(); DC.url(dcSim, SITE + "/" + ver + "/");
+    document.getElementById("simMsg").textContent = "URL base trocada para " + ver + ". Rode a suíte!";
   });
   document.getElementById("simRodar").onclick = e => {
-    pare(e); simT.forEach(clearTimeout); simT = [];
-    const ts = suite.querySelectorAll(".t"); ts.forEach(t => t.classList.remove("ok", "x"));
-    VERS[ver].res.forEach((r, i) => simT.push(setTimeout(() => ts[i].classList.add(r ? "ok" : "x"), 250 + i * 260)));
-    simT.push(setTimeout(() => {
-      document.getElementById("simMsg").innerHTML = VERS[ver].msg;
-      if (ver === "v3") confete(70);
-    }, 300 + TESTES.length * 260));
+    e.stopPropagation(); DC.limpar(dcSim);
+    const r = RES_VER[ver], casos = dcSim.querySelectorAll(".dc-caso");
+    dcSim.querySelector('.dc-btn[data-b="tudo"]').classList.add("on");
+    DC.status(dcSim, "Executando todas as suítes…", "info");
+    r.ok.forEach((ok, i) => setTimeout(() => { casos.forEach(x => x.classList.remove("sel")); casos[i].classList.add("sel", ok ? "passou" : "falhou"); }, 300 + i * 380));
+    setTimeout(() => {
+      const f = r.ok.filter(x => !x).length;
+      DC.status(dcSim, f ? `Execução concluída: ${f} caso(s) falharam. Relatório salvo em relatorios/.` : "Execução concluída: todos os casos passaram. Relatório salvo em relatorios/.", f ? "erro" : "ok");
+      document.getElementById("simMsg").innerHTML = r.msg;
+      if (!f && ver === "v3") confete(70);
+    }, 400 + r.ok.length * 380);
   };
+
+  DC.montar(document.getElementById("dcOrg"), { url: SITE + "/v1/", suites: [{ nome: "Smoke", casos: ["Site abre", "Login válido"] }, { nome: "Regressão", casos: ["Média 6 aprova (bug Aula 01)", "Nota 11 dá erro (bug Aula 01)", "Média 6,8,4 = 6,0"] }, { nome: "Cadastro", casos: ["Aparece na lista"] }], suiteSel: 1, casoSel: 0, caso: "Média 6 aprova (bug Aula 01)", etapas: ETAPAS_6 });
+  Deck.on("relatorio", { entra() { setTimeout(() => { document.getElementById("relP").style.width = "95%"; document.getElementById("relF").style.width = "2.5%"; }, 400); }, sai() { document.getElementById("relP").style.width = "0"; document.getElementById("relF").style.width = "0"; } });
+  DC.montar(document.getElementById("dcDep"), { url: SITE + "/v1/", lateral: false, caso: "Listar alunos", etapas: [["Abrir página", "alunos.html", ""], ["Verificar título", "", "Escola Nota10 — Alunos"], ["Verificar visível", "id=lista", ""]] });
+  DC.montar(document.getElementById("dcInd"), { url: SITE + "/v1/", lateral: false, caso: "Listar alunos", etapas: [["Digitar", "id=usuario", "professor"], ["Digitar", "id=senha", "nota10"], ["Clicar", "id=entrar", ""], ["Verificar título", "", "Escola Nota10 — Alunos"], ["Verificar visível", "id=lista", ""]] });
+  DC.montar(document.getElementById("dcPratica"), { url: SITE + "/v1/", suites: [{ nome: "Smoke", casos: ["Site abre", "Login válido"] }, { nome: "Regressão", casos: ["Média 6 aprova", "Nota 11 dá erro", "Média 6,8,4 = 6,0"] }], suiteSel: 1, casoSel: 2, caso: "Média 6,8,4 = 6,0", etapas: [["Abrir página", "componente-media.html", ""], ["Digitar", "id=n1", "6"], ["Digitar", "id=n2", "8"], ["Digitar", "id=n3", "4"], ["Clicar", "id=calcular", ""], ["Verificar texto", "id=situacao", "Aprovado"]] });
 
   /* Mapa de impacto */
   const DEP = { login: ["cadastro"], cadastro: ["boletim"], notas: ["media"], media: ["boletim"], boletim: ["email", "relatorio"], email: [], relatorio: [] };
@@ -661,12 +645,12 @@ git push                 <span class="c"># CI roda sozinho</span></pre>
 
   /* Comparador */
   const CMP = [
-    ["7 · 8 · 9", "8.0 Aprovado", "8.0 Aprovado"],
-    ["6 · 6 · 6", "6.0 Aprovado", "6.0 Aprovado"],
-    ["5 · 6 · 7", "6.0 Aprovado", "6.0 Aprovado"],
-    ["5 · 5 · 8", "6.0 Aprovado", "5.99 Reprovado"],
-    ["10 · 0 · 2", "4.0 Reprovado", "4.0 Reprovado"],
-    ["9 · 9 · 10", "9.3 Aprovado", "9.33 Aprovado"]
+    ["7 · 8 · 9", "8,0 Aprovado", "8,00 Aprovado"],
+    ["6 · 6 · 6", "6,0 Aprovado", "6,00 Aprovado"],
+    ["6 · 8 · 4", "6,0 Aprovado", "5,99 Reprovado"],
+    ["9 · 9 · 10", "9,3 Aprovado", "9,33 Aprovado"],
+    ["5 · 4 · 4", "4,3 Reprovado", "4,33 Reprovado"],
+    ["10 · 0 · 2", "4,0 Reprovado", "4,00 Reprovado"]
   ];
   const tab = document.getElementById("tabComp");
   tab.innerHTML = CMP.map(([n, a, b]) => `<tr><td>${n}</td><td>${a}</td><td>${b}</td><td class="st">—</td></tr>`).join("");
@@ -676,10 +660,10 @@ git push                 <span class="c"># CI roda sozinho</span></pre>
       const [, a, b] = CMP[i];
       const igual = a === b, soArred = !igual && a.split(" ")[1] === b.split(" ")[1];
       tr.className = igual ? "igual" : "dif";
-      tr.querySelector(".st").textContent = igual ? "✓ igual" : soArred ? "≈ arredonda" : "✗ DIFERENTE";
+      tr.querySelector(".st").textContent = igual ? "✓ igual" : soArred ? "≈ formato" : "✗ DIFERENTE";
     }, 250 + i * 300));
     setTimeout(() => {
-      document.getElementById("veredito").innerHTML = "🔎 <b>5 + 5 + 8 = 18 ÷ 3 = 6,0.</b> O novo truncou para 5,99 e reprovou o aluno — bug no <b>novo</b>. Já o 9,3 × 9,33 é só formato: combine a regra de arredondamento antes de comparar.";
+      document.getElementById("veredito").innerHTML = "🔎 <b>6 + 8 + 4 = 18 ÷ 3 = 6,0.</b> O novo divide cada nota por 3 antes de somar, o computador chega em 5,999… e o sistema corta para 5,99: aluno reprovado — bug no <b>novo</b>. O resto é só formato (1 × 2 casas): combinem a regra antes de comparar.";
     }, 300 + CMP.length * 300);
   };
 
