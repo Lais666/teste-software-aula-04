@@ -27,7 +27,7 @@
   function limpar(el) {
     clearTimeout(el._t); (el._ts || []).forEach(clearTimeout); el._ts = [];
     el.querySelectorAll(".dc-row").forEach(r => r.classList.remove("passou", "falhou", "rodando", "pulado", "luz"));
-    el.querySelectorAll(".dc-erro").forEach(e => e.remove());
+    el.querySelectorAll(".dc-erro, .dc-ms").forEach(e => e.remove());
     el.querySelectorAll(".dc-caso").forEach(c => c.classList.remove("passou", "falhou"));
     el.querySelectorAll(".dc-btn").forEach(b => b.classList.remove("on"));
     status(el, "Pronto.", "");
@@ -49,6 +49,7 @@
           l.classList.remove("rodando");
           if (r.pulado) { l.classList.add("pulado"); return; }
           l.classList.add(r.ok ? "passou" : "falhou");
+          if (r.ms !== undefined) { const t = document.createElement("em"); t.className = "dc-ms" + (r.lento ? " lento" : ""); t.textContent = (r.ok ? "ok · " : "falhou · ") + r.ms.toLocaleString("pt-BR") + " ms"; l.appendChild(t); }
           if (!r.ok) { falhas++; const e = document.createElement("div"); e.className = "dc-erro"; e.textContent = r.erro; l.after(e); }
         }, i * passo + passo * .8));
       });

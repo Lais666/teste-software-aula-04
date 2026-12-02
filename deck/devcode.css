@@ -51,3 +51,6 @@
 .dc.compacto .dc-row > span { padding:5px 6px; min-height:28px; }
 .dc.compacto .dc-row > span.alvo, .dc.compacto .dc-row > span.val { font-size:13px; }
 .dc.compacto .dc-top .dc-btn:not(.pri) { display:none; }
+.dc .dc-ms { position:absolute; right:10px; top:50%; transform:translateY(-50%); font:700 13px/1 ui-monospace, Consolas, monospace; font-style:normal; color:#1f7a4a; background:#fff; border:1px solid #cfe9d9; padding:4px 7px; border-radius:10px; }
+.dc .dc-ms.lento { color:#b42335; border-color:#f1c4c8; }
+.dc .dc-row:has(.dc-ms) > span.val { padding-right:118px; }
