@@ -218,6 +218,44 @@
   #indep .dcbox.a { left:96px; } #indep .dcbox.b { left:844px; }
   #comparador .lado .dica { font:600 18px/1.35 var(--txt); color:var(--acento2); margin:8px 0 0; }
   #pratica .dcbox { left:860px; top:252px; width:644px; height:530px; }
+
+  /* ===== revisão 2026-12 ===== */
+  .painelx { position:absolute; background:#fff; border:1px solid var(--linha); border-radius:16px; box-shadow:var(--sombra); }
+  .btnx { font:700 21px/1 var(--txt); padding:15px 20px; border-radius:12px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); cursor:pointer; transition:.2s var(--ease); white-space:nowrap; }
+  .btnx:hover { transform:translateY(-2px); } .btnx:disabled { opacity:.4; cursor:default; transform:none; }
+  .btnx.cheio { background:var(--tinta); color:#fff; } .btnx.verde { background:var(--ok); border-color:var(--ok); color:#fff; } .btnx.verm { background:var(--acento); border-color:var(--acento); color:#fff; }
+  .msgx { position:absolute; margin:0; font:600 23px/1.4 var(--txt); color:var(--tinta2); }
+  .lado2 { position:absolute; top:262px; width:690px; padding:20px 24px; display:flex; flex-direction:column; gap:12px; }
+  .lado2.l1 { left:96px; } .lado2.l2 { left:814px; }
+  .lado2 h3 { margin:0; font:700 25px/1.2 var(--txt); }
+  .lado2 .sub2 { margin:-4px 0 0; font:500 18px/1.35 var(--txt); color:var(--cinza); }
+  .gradex { display:grid; grid-template-columns:repeat(10,1fr); gap:6px; }
+  .gradex i { height:44px; border-radius:8px; background:#eee; display:grid; place-items:center; font:700 15px/1 var(--txt); font-style:normal; color:#fff; transition:.2s; }
+  .gradex i.ok { background:var(--ok); } .gradex i.nok { background:var(--acento); } .gradex i.run { background:#C26A00; } .gradex i.pula { background:#cfcfc8; color:#777; }
+  .stx { font:600 20px/1.4 var(--txt); color:var(--tinta2); min-height:84px; }
+
+  #rgB i { font-size:11px; letter-spacing:-.02em; }
+  /* jogo reteste x regressão */
+  #retjogo .zona { position:absolute; left:96px; top:262px; width:1408px; padding:28px; display:flex; flex-direction:column; gap:22px; align-items:center; }
+  #retjogo .sit { font:600 30px/1.35 var(--txt); text-align:center; min-height:84px; max-width:1200px; }
+  #retjogo .ops { display:flex; gap:20px; }
+  #retjogo .ops .btnx { font-size:24px; padding:18px 34px; }
+  #retjogo .exp { font:500 21px/1.4 var(--txt); color:var(--tinta2); min-height:60px; text-align:center; max-width:1200px; }
+  #retjogo .pts { font:700 22px/1 var(--mono); color:var(--acento); }
+
+  /* orçamento de tempo */
+  #orcam .estr { position:absolute; left:96px; top:262px; width:420px; display:flex; flex-direction:column; gap:10px; }
+  #orcam .estr button { text-align:left; padding:13px 16px; border-radius:12px; border:2px solid var(--linha); background:#fff; cursor:pointer; font:700 20px/1.2 var(--txt); }
+  #orcam .estr button small { display:block; font:500 15px/1.3 var(--txt); color:var(--cinza); }
+  #orcam .estr button.on { border-color:var(--tinta); box-shadow:0 5px 0 var(--tinta); }
+  #orcam .pal { position:absolute; left:560px; top:262px; width:944px; padding:22px 26px; display:flex; flex-direction:column; gap:14px; }
+  #orcam .rel { font:700 22px/1 var(--mono); }
+  #orcam .rel b { color:var(--acento); }
+  #orcam .gradex { grid-template-columns:repeat(15,1fr); }
+  #orcam .gradex i { height:40px; font-size:12px; }
+  #orcam .gradex i.risco { outline:3px solid #E0A100; outline-offset:-3px; }
+  #orcam .msgx { left:96px; top:690px; width:1408px; font-size:21px; }
+
   #fim h1 { left:96px; top:240px; width:1300px; font-size:126px; }
   #fim .prox { left:100px; top:730px; font:600 30px/1.3 var(--txt); color:var(--tinta2); }
 </style>
@@ -276,6 +314,27 @@
     <p class="rodape" data-s="1">✅ Depois de corrigir um bug, faça os dois: primeiro o reteste, depois a regressão.</p>
   </section>
 
+  <!-- SÓ RETESTE x REGRESSÃO -->
+  <section class="slide" id="regsim" data-nome="Simulação: só reteste × regressão">
+    <header class="cab"><span class="cod">// simulação · Escola Nota10 · bug #12 corrigido</span><h2 class="tit enx">Só reteste ou regressão também?</h2></header>
+    <div class="lado2 l1 painelx en" style="--d:150"><h3>🎯 Só reteste</h3><p class="sub2">Corrigiram o arredondamento da média (bug #12). Retesta só ele e publica.</p><div class="gradex" id="rgA"></div><div class="stx" id="rgAst">1 teste: o do bug #12.</div><button class="btnx cheio" id="rgAbtn">▶ Retestar e publicar</button></div>
+    <div class="lado2 l2 painelx en" style="--d:250"><h3>🛡️ Reteste + regressão</h3><p class="sub2">Retesta o bug #12 <b>e</b> roda os 9 testes que já passavam.</p><div class="gradex" id="rgB"></div><div class="stx" id="rgBst">10 testes: o do bug + 9 de regressão.</div><button class="btnx verde" id="rgBbtn">▶ Rodar os 10</button></div>
+    <p class="msgx" data-s="1" style="left:96px;top:690px;width:1408px">💡 A correção mexeu em <code>calcular_media</code>, que o boletim e a situação também usam. O <b>reteste</b> confirma o conserto; a <b>regressão</b> pega o que o conserto quebrou <b>antes</b> do usuário.</p>
+  </section>
+
+  <!-- JOGO RETESTE x REGRESSÃO -->
+  <section class="slide" id="retjogo" data-nome="Jogo: reteste ou regressão?">
+    <header class="cab"><span class="cod">// jogo rápido</span><h2 class="tit enx">Reteste ou regressão?</h2></header>
+    <span class="badge-quiz pop">JOGO</span>
+    <div class="zona painelx en" style="--d:200">
+      <div class="sit" id="rjSit">Clique em um botão para começar!</div>
+      <div class="ops"><button class="btnx cheio" data-rj="T">🎯 Reteste</button><button class="btnx verm" data-rj="R">🛡️ Regressão</button></div>
+      <div class="exp" id="rjExp">6 situações. A turma decide junto!</div>
+      <div class="pts" id="rjPts">0/6</div>
+    </div>
+  </section>
+
+
   <!-- 6 SIMULADOR -->
   <section class="slide" id="simulador" data-nome="Simulador de regressão">
     <header class="cab"><span class="cod">// simulação · Escola Nota10</span><h2 class="tit enx">Veja uma regressão nascer</h2></header>
@@ -313,6 +372,15 @@
       <div class="linha" data-s="5"><h3>Smoke</h3><p>Checagem rápida: o sistema liga e o básico funciona?</p><div class="custo"><i style="width:12%"></i></div></div>
     </div>
   </section>
+
+  <!-- ORÇAMENTO DE TEMPO -->
+  <section class="slide" id="orcam" data-nome="Simulação: 10 minutos até a entrega">
+    <header class="cab"><span class="cod">// simulação · a release sai em 10 minutos</span><h2 class="tit enx">10 minutos: o que rodar?</h2></header>
+    <div class="estr en" style="--d:150" id="orEstr"></div>
+    <div class="pal painelx en" style="--d:250"><div class="rel" id="orRel">⏱️ 0 / 10 min</div><div class="gradex" id="orGrade"></div><div class="stx" id="orSt">A suíte tem 30 casos de 1 min cada (30 min). Há um bug escondido no <b>cálculo de notas</b>. Contorno amarelo = área de risco alto. Escolha uma estratégia.</div></div>
+    <p class="msgx" data-s="1">💡 Não dá para rodar tudo sempre. Por <b>risco</b> e por <b>impacto</b>, a equipe gasta o tempo onde o prejuízo seria maior. O <b>smoke</b> é ótimo para saber se o sistema liga, mas não procura bugs a fundo.</p>
+  </section>
+
 
   <!-- 9 MAPA DE IMPACTO -->
   <section class="slide" id="mapa" data-nome="Mapa de impacto">
@@ -389,6 +457,15 @@
     <div class="moeda en" style="--d:400"><button class="btn run" id="btnFlaky">▶ Rodar 10×</button><div class="bolas" id="bolasFlaky"></div><p id="txtFlaky">Mesmo código, mesmo teste…</p></div>
     <p class="trat" data-s="5">🧹 Tratamento: troque Pausar por <b>Aguardar elemento</b>, use <b>id=</b>, faça cada caso independente — não fique só rodando de novo até passar.</p>
   </section>
+
+  <!-- CONSERTANDO O FLAKY -->
+  <section class="slide" id="flakyfix" data-nome="Simulação: consertando o flaky">
+    <header class="cab"><span class="cod">// simulação · DEV CODE</span><h2 class="tit enx">Pausa fixa × esperar o elemento</h2></header>
+    <div class="lado2 l1 painelx en" style="--d:150"><h3>⏸️ Pausar 2000 ms</h3><p class="sub2">Espera sempre 2 s e depois clica em “Calcular”. A página às vezes demora mais.</p><div class="gradex" id="fxA"></div><div class="stx" id="fxAst">10 execuções.</div><button class="btnx cheio" id="fxAbtn">▶ Rodar 10×</button></div>
+    <div class="lado2 l2 painelx en" style="--d:250"><h3>👀 Esperar elemento aparecer</h3><p class="sub2">Espera <b>até</b> o botão “Calcular” existir (máx. 10 s) e clica na hora.</p><div class="gradex" id="fxB"></div><div class="stx" id="fxBst">As mesmas 10 execuções.</div><button class="btnx verde" id="fxBbtn">▶ Rodar 10×</button></div>
+    <p class="msgx" data-s="1" style="left:96px;top:690px;width:1408px">💡 A pausa fixa erra dos dois jeitos: quando a página é rápida, <b>perde tempo</b>; quando é lenta, <b>falha sem bug</b>. Esperar o elemento é mais rápido <b>e</b> confiável.</p>
+  </section>
+
 
   <!-- 14 IMPACTO -->
   <section class="slide impacto" id="impacto2" data-nome="E se demorar?">
@@ -666,6 +743,79 @@
       document.getElementById("veredito").innerHTML = "🔎 <b>6 + 8 + 4 = 18 ÷ 3 = 6,0.</b> O novo divide cada nota por 3 antes de somar, o computador chega em 5,999… e o sistema corta para 5,99: aluno reprovado — bug no <b>novo</b>. O resto é só formato (1 × 2 casas): combinem a regra antes de comparar.";
     }, 300 + CMP.length * 300);
   };
+
+
+  /* ===== revisão 2026-12 ===== */
+  const enche = (id, n, rot) => { document.getElementById(id).innerHTML = Array.from({ length: n }, (_, k) => `<i>${rot ? rot(k) : k + 1}</i>`).join(''); };
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+
+  /* só reteste x regressão */
+  const RG = ['#12', 'média', 'boletim', 'situação', 'login', 'cadastro', 'lista', 'busca', 'e-mail', 'relatório'];
+  enche('rgA', 1, () => '#12'); enche('rgB', 10, k => RG[k]);
+  document.getElementById('rgA').style.gridTemplateColumns = '64px';
+  document.getElementById('rgAbtn').onclick = async e => { pare(e); const c = document.querySelector('#rgA i'), st = document.getElementById('rgAst');
+    c.className = 'run'; await espera(500); c.className = 'ok'; st.innerHTML = '✅ Bug #12 corrigido. Publicado!';
+    await espera(1200); st.innerHTML = '✅ Bug #12 corrigido. Publicado!<br>📞 <b>Segunda-feira:</b> “o boletim mostra 6,99 em vez de 7” e “alunos com 6 aparecem reprovados”. Quem achou foi o <b>usuário</b>.'; };
+  document.getElementById('rgBbtn').onclick = async e => { pare(e); const cs = [...document.querySelectorAll('#rgB i')], st = document.getElementById('rgBst'); cs.forEach(c => c.className = '');
+    for (let k = 0; k < 10; k++) { cs[k].className = 'run'; await espera(220); cs[k].className = (k === 2 || k === 3) ? 'nok' : 'ok'; }
+    st.innerHTML = '🛡️ Reteste ✅, mas a regressão pegou <b>2 falhas</b>: boletim e situação. A correção voltou para o dev <b>antes</b> de publicar.'; };
+
+  /* jogo reteste x regressão */
+  const RJ = [
+    ['O bug “nota 10 dá erro” foi corrigido. Você roda de novo o caso que falhava.', 'T', 'Reteste: repete o teste que falhou para confirmar o conserto.'],
+    ['Depois de corrigir a nota 10, você roda a suíte de login, cadastro e boletim.', 'R', 'Regressão: testes que já passavam, para ver se algo quebrou.'],
+    ['Atualizaram o navegador Edge do laboratório. Você roda todos os casos do DEV CODE.', 'R', 'Regressão: mudou o ambiente, nada foi corrigido.'],
+    ['O dev diz: “arrumei o botão Salvar”. Você clica em Salvar com os mesmos dados do relatório do bug.', 'T', 'Reteste: os mesmos passos do bug relatado.'],
+    ['Entrou a regra nova de Recuperação. Você confere se Aprovado e Reprovado continuam certos.', 'R', 'Regressão: as regras antigas continuam funcionando?'],
+    ['O bug do e-mail foi corrigido e você manda o mesmo e-mail que antes não chegava.', 'T', 'Reteste: confirmar o conserto do bug.']
+  ];
+  let rjI = -1, rjP = 0, rjOk = true;
+  document.querySelectorAll('#retjogo [data-rj]').forEach(b => b.onclick = e => { pare(e);
+    const sit = document.getElementById('rjSit'), ex = document.getElementById('rjExp');
+    if (rjI < 0 || rjI >= RJ.length) { rjI = 0; rjP = 0; rjOk = true; sit.textContent = RJ[0][0]; ex.textContent = 'Reteste ou regressão?'; document.getElementById('rjPts').textContent = '0/6'; return; }
+    if (!rjOk) return;
+    const certo = b.dataset.rj === RJ[rjI][1]; if (certo) rjP++;
+    ex.innerHTML = (certo ? '✅ ' : '❌ ') + RJ[rjI][2]; ex.style.color = certo ? 'var(--ok)' : 'var(--acento)';
+    document.getElementById('rjPts').textContent = rjP + '/6'; rjOk = false;
+    setTimeout(() => { rjI++; rjOk = true; ex.style.color = '';
+      if (rjI >= RJ.length) { sit.innerHTML = `🏁 Fim! ${rjP} de 6.`; ex.textContent = 'Clique em um botão para jogar de novo.'; if (rjP >= 5) confete(60); }
+      else { sit.textContent = RJ[rjI][0]; ex.textContent = 'Reteste ou regressão?'; } }, 2200); });
+
+  /* orçamento de tempo */
+  const OR_AREA = k => k < 6 ? 'login' : k < 14 ? 'notas' : k < 20 ? 'cadastro' : k < 25 ? 'visual' : 'relatórios';
+  const OR_BUG = 11, OR_RISCO = k => k >= 6 && k < 14;
+  const OR = [
+    ['Tudo, em ordem', 'do caso 1 ao 30', () => [...Array(30).keys()]],
+    ['Smoke', '1 caso por área, só o básico', () => [0, 6, 14, 20, 25]],
+    ['Por risco', 'primeiro notas (risco alto), depois login', () => [...[6, 7, 8, 9, 10, 11, 12, 13], 0, 1, 2, 3, 4, 5]],
+    ['Análise de impacto', 'mudaram o cálculo: notas + boletim', () => [6, 7, 8, 9, 10, 11, 12, 13, 25, 26]]
+  ];
+  enche('orGrade', 30); document.querySelectorAll('#orGrade i').forEach((c, k) => { if (OR_RISCO(k)) c.classList.add('risco'); c.title = OR_AREA(k); });
+  const orE = document.getElementById('orEstr'); let orRodando = false;
+  OR.forEach(o => { const b = document.createElement('button'); b.innerHTML = `${o[0]}<small>${o[1]}</small>`;
+    b.onclick = async e => { pare(e); if (orRodando) return; orRodando = true; [...orE.children].forEach(x => x.classList.toggle('on', x === b));
+      const cs = [...document.querySelectorAll('#orGrade i')], ord = o[2](), st = document.getElementById('orSt'), rel = document.getElementById('orRel');
+      cs.forEach((c, k) => c.className = OR_RISCO(k) ? 'risco' : ''); let t = 0, achou = false;
+      for (const k of ord) { if (t >= 10) break; cs[k].className = 'run' + (OR_RISCO(k) ? ' risco' : ''); await espera(150); t++;
+        cs[k].className = (k === OR_BUG ? 'nok' : 'ok') + (OR_RISCO(k) ? ' risco' : ''); if (k === OR_BUG) achou = true; rel.innerHTML = `⏱️ ${t} / 10 min`; }
+      cs.forEach(c => { if (!c.classList.contains('ok') && !c.classList.contains('nok')) c.classList.add('pula'); });
+      rel.innerHTML = `⏱️ ${t} / 10 min · ${t} de 30 casos` + (t < 10 ? ` · <b>sobrou ${10 - t} min</b>` : '');
+      st.innerHTML = achou ? `✅ <b>${o[0]}</b>: achou o bug no cálculo de notas (caso 12) dentro dos 10 minutos.` : (o[0] === 'Smoke' ? `⚠️ <b>Smoke</b>: em 5 min o sistema liga e o básico funciona… mas o bug do caso 12 passou. Smoke não procura bug a fundo.` : `❌ <b>${o[0]}</b>: o tempo acabou no caso 10. O bug (caso 12) vai para os usuários.`);
+      st.style.color = achou ? 'var(--ok)' : 'var(--acento)'; if (achou) confete(30); orRodando = false; };
+    orE.append(b); });
+
+  /* consertando o flaky */
+  enche('fxA', 10); enche('fxB', 10);
+  const FX_CARGA = [1.2, 2.4, 0.8, 1.6, 2.9, 1.1, 0.9, 2.2, 1.4, 1.0];
+  const fxRoda = async (id, modo) => { const cs = [...document.querySelectorAll('#' + id + ' i')], st = document.getElementById(id + 'st'); let tot = 0, falhas = 0;
+    cs.forEach(c => c.className = '');
+    for (let k = 0; k < 10; k++) { const carga = FX_CARGA[k]; cs[k].className = 'run'; await espera(160);
+      if (modo === 'pausa') { tot += 2; if (carga > 2) { falhas++; cs[k].className = 'nok'; } else cs[k].className = 'ok'; }
+      else { tot += carga; cs[k].className = 'ok'; }
+      cs[k].title = `página levou ${carga.toString().replace('.', ',')} s`; }
+    st.innerHTML = modo === 'pausa' ? `⏱️ ${tot} s no total · <b>${falhas} falha(s)</b> sem nenhum bug: a página levou mais de 2 s (execuções 2, 5 e 8). Rodou de novo? Pode passar.` : `⚡ ${tot.toFixed(1).replace('.', ',')} s no total · <b>10 de 10</b>. Esperou só o necessário em cada execução.`; };
+  document.getElementById('fxAbtn').onclick = e => { pare(e); fxRoda('fxA', 'pausa'); };
+  document.getElementById('fxBbtn').onclick = e => { pare(e); fxRoda('fxB', 'esp'); };
 
   Deck.on("fim", { entra() { setTimeout(() => confete(80), 1800); } });
 </script>
