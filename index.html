@@ -7,12 +7,13 @@
 <title>Aula 04 — Teste de Software: regressão e teste paralelo</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
 <link rel="stylesheet" href="deck/devcode.css">
+<link rel="stylesheet" href="deck/anima.css">
+<link rel="stylesheet" href="deck/desenhos.css">
 <style>
   :root { --acento:#D7141D; --acento2:#0A8A94; --verde:#1f9d55; }
   .slide > p, .slide > h1, .slide > figure { margin:0; }
   .slide > .card { position:absolute; }
   .img-fallback { background: linear-gradient(135deg, #f7f7f3, #e4e4dc); }
-  @keyframes treme { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
   @keyframes pulsa { 50%{ transform:scale(1.03) } }
   .confete { position:fixed; width:12px; height:18px; top:-20px; z-index:9999; pointer-events:none; animation:cai 1.6s linear forwards; }
   @keyframes cai { to { transform:translateY(110vh) rotate(720deg); } }
@@ -53,63 +54,18 @@
   /* impacto */
   .impacto .mega { left:96px; top:240px; font-size:120px; line-height:1; width:1400px; }
   .impacto .sub { left:100px; top:640px; width:1200px; font:500 32px/1.35 var(--txt); color:var(--tinta2); }
-  #gancho .foto { left:960px; top:200px; width:544px; height:420px; }
-  #gancho .mega { width:840px; font-size:110px; }
-  #gancho .sub { width:820px; top:640px; }
 
   /* definicao */
-  #definicao .def { left:96px; top:265px; width:1380px; font:600 44px/1.25 var(--txt); }
-  #definicao .def em { font-style:normal; color:var(--acento); }
-  #definicao .fonte { left:96px; top:390px; }
-  #definicao .grade4 { left:96px; top:450px; width:1408px; gap:18px; }
-  #definicao .card { padding:24px; gap:10px; }
-  #definicao .card h3 { font-size:30px; }
 
   /* reteste */
-  #reteste .grade2 { left:96px; top:270px; width:1408px; }
-  #reteste .card h3 { font-size:42px; }
-  #reteste .card .q { font:700 28px/1.3 var(--txt); color:var(--acento); }
-  #reteste .rodape { left:96px; top:690px; width:1380px; font:500 26px/1.4 var(--txt); }
 
   /* simulador */
-  #simulador .code { left:96px; top:255px; width:740px; font-size:21px; line-height:1.5; min-height:330px; }
-  #simulador .code .novo { background:rgba(215,20,29,.22); border-radius:6px; }
-  #simulador .code .fix { background:rgba(31,157,85,.25); border-radius:6px; }
-  #simulador .suite { left:890px; top:255px; width:614px; display:flex; flex-direction:column; gap:10px; }
-  #simulador .t { display:flex; align-items:center; gap:14px; padding:12px 18px; border-radius:12px; background:var(--branco); border:2px solid var(--linha); font:600 21px/1.2 var(--mono); transition:.3s var(--ease); }
-  #simulador .t i { flex:none; width:22px; height:22px; border-radius:50%; background:var(--linha); transition:.3s; }
-  #simulador .t.ok i { background:var(--verde); box-shadow:0 0 0 6px rgba(31,157,85,.18); }
-  #simulador .t.x { border-color:var(--acento); background:#fdeaea; }
-  #simulador .t.x i { background:var(--acento); box-shadow:0 0 0 6px rgba(215,20,29,.2); }
-  #simulador .t .tag { margin-left:auto; font:700 14px/1 var(--mono); letter-spacing:.1em; color:var(--cinza); }
-  #simulador .ctrls { left:96px; top:620px; display:flex; gap:12px; }
-  #simulador .msg { left:96px; top:700px; width:1408px; font:500 24px/1.35 var(--txt); color:var(--tinta2); min-height:70px; }
 
   /* quando */
-  #quando .grade3 { left:96px; top:265px; width:1408px; gap:20px; }
-  #quando .card { padding:24px 26px; gap:10px; }
-  #quando .card h3 { font-size:30px; }
 
   /* selecao */
-  #selecao .linhas { left:96px; top:262px; width:1408px; display:flex; flex-direction:column; gap:12px; }
-  #selecao .linha { display:grid; grid-template-columns:300px 1fr 230px; gap:20px; align-items:center; padding:16px 24px; border-radius:14px; background:var(--branco); border:2px solid var(--linha); }
-  #selecao .linha h3 { margin:0; font:400 32px/1 var(--tit); text-transform:uppercase; color:var(--acento2); }
-  #selecao .linha p { margin:0; font:500 22px/1.35 var(--txt); color:var(--tinta2); }
-  #selecao .linha .custo { height:14px; border-radius:7px; background:var(--linha); overflow:hidden; }
-  #selecao .linha .custo i { display:block; height:100%; background:var(--acento); }
 
   /* impacto (grafo) */
-  #mapa svg.g { left:96px; top:255px; width:920px; height:520px; }
-  #mapa svg.g .no rect { fill:var(--branco); stroke:var(--tinta); stroke-width:3; transition:.35s; cursor:pointer; }
-  #mapa svg.g .no text { font:400 28px var(--tit); fill:var(--tinta); text-anchor:middle; dominant-baseline:middle; pointer-events:none; }
-  #mapa svg.g .no.mud rect { fill:var(--acento); stroke:var(--acento); }
-  #mapa svg.g .no.mud text, #mapa svg.g .no.afe text { fill:#fff; }
-  #mapa svg.g .no.afe rect { fill:#C26A00; stroke:#C26A00; }
-  #mapa svg.g .no:hover rect { stroke-width:5; }
-  #mapa svg.g line { stroke:var(--linha); stroke-width:4; transition:.35s; marker-end:url(#seta); }
-  #mapa svg.g line.on { stroke:#C26A00; }
-  #mapa .lado { left:1060px; top:262px; width:376px; }
-  #mapa .leg { left:1060px; top:715px; width:444px; font:600 20px/1.6 var(--mono); color:var(--cinza); }
 
   /* pytest marcadores */
   #marcadores .code { left:96px; top:255px; width:820px; font-size:19px; line-height:1.45; }
@@ -124,55 +80,14 @@
   #ci .rodape { left:700px; top:712px; width:780px; font:500 24px/1.35 var(--txt); }
 
   /* flaky */
-  #flaky .grade4 { left:96px; top:265px; width:1408px; gap:18px; }
-  #flaky .card { padding:24px; gap:10px; }
-  #flaky .card h3 { font-size:30px; }
-  #flaky .moeda { left:96px; top:560px; width:1408px; display:flex; align-items:center; gap:24px; }
-  #flaky .moeda .bolas { display:flex; gap:10px; }
-  #flaky .moeda .bolas i { width:40px; height:40px; border-radius:50%; background:var(--linha); transition:.25s; }
-  #flaky .moeda .bolas i.ok { background:var(--verde); } #flaky .moeda .bolas i.x { background:var(--acento); }
-  #flaky .moeda p { margin:0; font:500 24px/1.35 var(--txt); color:var(--tinta2); }
-  #flaky .trat { left:96px; top:660px; width:1380px; font:600 25px/1.4 var(--txt); }
 
   /* corrida */
-  #corrida .pistas { left:96px; top:262px; width:1100px; display:flex; flex-direction:column; gap:10px; }
-  #corrida .pista { height:44px; border-radius:10px; background:#e4e4dc; position:relative; overflow:hidden; }
-  #corrida .pista .w { position:absolute; left:12px; top:10px; font:700 18px/1 var(--mono); color:var(--cinza); z-index:2; }
-  #corrida .pista .b { position:absolute; top:6px; height:32px; border-radius:7px; background:var(--acento2); width:0; transition:width .25s linear; display:grid; place-items:center; font:700 15px/1 var(--mono); color:#fff; overflow:hidden; white-space:nowrap; }
-  #corrida .pista .b:nth-child(odd) { background:#087078; }
-  #corrida .painel { left:1240px; top:262px; width:264px; text-align:center; }
-  #corrida .painel .tempo { font:400 120px/1 var(--tit); color:var(--acento); }
-  #corrida .painel .tempo small { font-size:50px; }
-  #corrida .painel p { font:500 22px/1.3 var(--txt); color:var(--tinta2); margin:6px 0 18px; }
-  #corrida .painel .btn { width:100%; margin-bottom:12px; }
-  #corrida .cmd { left:96px; top:720px; width:1100px; font:600 24px/1.35 var(--txt); }
-  #corrida .cmd code { font:700 24px var(--mono); color:var(--acento2); }
 
   /* independencia */
-  #indep .code { top:295px; width:660px; font-size:20px; line-height:1.5; }
-  #indep .ruim { left:96px; } #indep .bom { left:844px; }
-  #indep .rot { top:255px; font:700 22px/1 var(--mono); letter-spacing:.15em; }
-  #indep .rot.a { left:96px; color:var(--acento); } #indep .rot.b { left:844px; color:var(--verde); }
-  #indep .rodape { left:96px; top:715px; width:1380px; font:500 26px/1.4 var(--txt); }
 
   /* paralelo sistemas */
-  #sistemas .foto { left:900px; top:258px; width:604px; height:530px; }
-  #sistemas .def { left:96px; top:265px; width:760px; font:600 36px/1.25 var(--txt); }
-  #sistemas .def em { font-style:normal; color:var(--acento); }
-  #sistemas .lista { left:96px; top:410px; width:760px; }
-  #sistemas .lista li { font-size:24px; padding:12px 0 12px 34px; }
 
   /* comparador */
-  #comparador table { left:96px; top:258px; width:1000px; border-collapse:separate; border-spacing:0; background:var(--branco); box-shadow:var(--sombra); font:500 23px/1.25 var(--mono); }
-  #comparador th, #comparador td { padding:13px 18px; border-bottom:1px solid var(--linha); text-align:left; }
-  #comparador th { font:400 26px/1 var(--tit); text-transform:uppercase; background:var(--tinta); color:#fff; }
-  #comparador td.st { font-family:var(--txt); font-weight:700; width:210px; white-space:nowrap; }
-  #comparador tr.dif td { background:#fdeaea; }
-  #comparador tr.dif td.st { color:var(--acento); }
-  #comparador tr.igual td.st { color:var(--verde); }
-  #comparador .lado { left:1140px; top:258px; width:364px; }
-  #comparador .lado .btn { width:100%; margin-top:6px; }
-  #comparador .veredito { left:96px; top:700px; width:1010px; font:500 24px/1.35 var(--txt); color:var(--tinta2); }
 
   /* tabela resumo */
   #resumo table { left:96px; top:262px; width:1408px; border-collapse:separate; border-spacing:0; background:var(--branco); box-shadow:var(--sombra); font:500 23px/1.3 var(--txt); }
@@ -186,16 +101,6 @@
   #pratica .code { left:900px; top:265px; width:604px; font-size:20px; line-height:1.5; }
 
   .dcbox { position:absolute; }
-  #simulador .dcbox { left:96px; top:252px; width:1000px; height:520px; }
-  #simulador .ctrl2 { left:1130px; top:262px; width:374px; display:flex; flex-direction:column; gap:12px; }
-  #simulador .ctrl2 .btn { width:100%; }
-  #simulador .msg { left:1130px; top:548px; width:374px; font:500 19px/1.35 var(--txt); }
-  #organizar .dcbox { left:96px; top:250px; width:860px; height:545px; }
-  #organizar .dc .dc-row { padding:1px 4px; } #organizar .dc .dc-row > span { min-height:28px; padding:4px 7px; } #organizar .dc .dc-main { gap:3px; }
-  #organizar .cmds { left:990px; top:258px; width:514px; display:flex; flex-direction:column; gap:12px; }
-  #organizar .cmd { padding:14px 20px; border-radius:12px; background:var(--branco); border:2px solid var(--linha); }
-  #organizar .cmd b.t { font:700 22px/1.2 var(--txt); color:var(--acento2); }
-  #organizar .cmd p { margin:6px 0 0; font:500 20px/1.35 var(--txt); color:var(--tinta2); }
   #relatorio .rel { left:96px; top:252px; width:900px; height:500px; background:#fff; border:1px solid var(--linha); border-radius:14px; box-shadow:var(--sombra); padding:22px 26px; font:500 18px/1.3 "Segoe UI", sans-serif; overflow:hidden; }
   #relatorio .rel h4 { margin:0 0 14px; font:800 26px/1 "Segoe UI", sans-serif; }
   #relatorio .rel .met { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
@@ -214,9 +119,6 @@
   #relatorio .rel pre { margin:0; font:600 14px/1.4 ui-monospace, Consolas, monospace; color:#b42335; white-space:pre-wrap; }
   #relatorio .lado { left:1030px; top:262px; width:406px; }
   #relatorio .rodape { left:1030px; top:600px; width:440px; font:500 22px/1.4 var(--txt); }
-  #indep .dcbox { top:298px; width:660px; height:400px; }
-  #indep .dcbox.a { left:96px; } #indep .dcbox.b { left:844px; }
-  #comparador .lado .dica { font:600 18px/1.35 var(--txt); color:var(--acento2); margin:8px 0 0; }
   #pratica .dcbox { left:860px; top:252px; width:644px; height:530px; }
 
   /* ===== revisão 2026-12 ===== */
@@ -234,7 +136,6 @@
   .gradex i.ok { background:var(--ok); } .gradex i.nok { background:var(--acento); } .gradex i.run { background:#C26A00; } .gradex i.pula { background:#cfcfc8; color:#777; }
   .stx { font:600 20px/1.4 var(--txt); color:var(--tinta2); min-height:84px; }
 
-  #rgB i { font-size:11px; letter-spacing:-.02em; }
   /* jogo reteste x regressão */
   #retjogo .zona { position:absolute; left:96px; top:262px; width:1408px; padding:28px; display:flex; flex-direction:column; gap:22px; align-items:center; }
   #retjogo .sit { font:600 30px/1.35 var(--txt); text-align:center; min-height:84px; max-width:1200px; }
@@ -244,20 +145,39 @@
   #retjogo .pts { font:700 22px/1 var(--mono); color:var(--acento); }
 
   /* orçamento de tempo */
-  #orcam .estr { position:absolute; left:96px; top:262px; width:420px; display:flex; flex-direction:column; gap:10px; }
-  #orcam .estr button { text-align:left; padding:13px 16px; border-radius:12px; border:2px solid var(--linha); background:#fff; cursor:pointer; font:700 20px/1.2 var(--txt); }
-  #orcam .estr button small { display:block; font:500 15px/1.3 var(--txt); color:var(--cinza); }
-  #orcam .estr button.on { border-color:var(--tinta); box-shadow:0 5px 0 var(--tinta); }
-  #orcam .pal { position:absolute; left:560px; top:262px; width:944px; padding:22px 26px; display:flex; flex-direction:column; gap:14px; }
-  #orcam .rel { font:700 22px/1 var(--mono); }
-  #orcam .rel b { color:var(--acento); }
-  #orcam .gradex { grid-template-columns:repeat(15,1fr); }
-  #orcam .gradex i { height:40px; font-size:12px; }
-  #orcam .gradex i.risco { outline:3px solid #E0A100; outline-offset:-3px; }
-  #orcam .msgx { left:96px; top:690px; width:1408px; font-size:21px; }
 
   #fim h1 { left:96px; top:240px; width:1300px; font-size:126px; }
   #fim .prox { left:100px; top:730px; font:600 30px/1.3 var(--txt); color:var(--tinta2); }
+  /* ===== cenas animadas (dez/2026) ===== */
+  .palco2 .pal2 { position:absolute; left:0; right:0; top:14px; height:calc(100% - 96px); } .falaG.baixo { left:96px; top:750px; width:1408px; }
+  .acoes { display:flex; gap:14px; } .btnx.on { background:var(--tinta); border-color:var(--tinta); color:#fff; }
+  .palco2.dir { left:840px; top:262px; width:664px; height:540px; } .palco2.esq { left:96px; top:262px; width:640px; height:540px; } .palco2.fio { left:96px; top:255px; width:1408px; height:360px; } .palco2.fio .pal2 { top:8px; height:344px; }
+  .def { left:96px; top:262px; width:710px; font:600 38px/1.25 var(--txt); } .def em { font-style:normal; color:var(--acento); }
+  .tipos { left:96px; top:392px; width:710px; display:flex; flex-direction:column; gap:12px; } .tipo { display:grid; grid-template-columns:210px 1fr; gap:14px; align-items:center; padding:12px 22px; min-height:92px; border-radius:14px; background:#fff; border:3px solid var(--linha); transition:.3s; } .tipo h3 { margin:0; font:400 35px/1 var(--tit); text-transform:uppercase; color:#0A8A94; } .tipo p { margin:0; font:600 24px/1.3 var(--txt); } .tipo.agora { border-color:var(--acento); }
+  .slide > .dA, .slide > .dB { top:262px; width:692px; height:470px; padding:20px 26px; gap:8px; } .slide > .dA { left:96px; } .slide > .dB { left:812px; } .dA h3, .dB h3 { font-size:42px; } .dA > p, .dB > p { font-size:26px; } .slide .dA .palco2, .slide .dB .palco2 { position:relative; flex:1; } .dA .palco2 .leg, .dB .palco2 .leg { bottom:18px; } .dA .palco2 .pal2, .dB .palco2 .pal2 { height:calc(100% - 78px); }
+  .lupa { transition:transform .6s var(--ease); }
+  #capa .veu { background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.94) 50%, rgba(240,240,236,.72) 100%); } #capa .mega { line-height:1.08 !important; top:256px !important; font-size:120px !important; } #capa .sub { top:660px !important; } #capa .term { top:765px !important; }
+  #bugsC { left:0; top:0; } #bugsC button { position:absolute; width:190px; height:190px; border:0; background:none; cursor:pointer; padding:0; animation:pop .5s var(--mola) both; } #bugsC button svg { animation:tremeB .5s infinite alternate; } #bugsC .esd { position:absolute; left:1030px; top:240px; width:380px; height:450px; animation:pop .6s var(--mola) both; } @keyframes tremeB { from { rotate:-7deg; } to { rotate:7deg; } }
+  .impacto .mega { top:120px !important; line-height:1.15 !important; } #gancho .mega { width:760px !important; font-size:104px !important; } #gancho .sub { top:640px; width:700px; } #gancho .dir { top:150px; height:640px; } #impacto2 .umavez { left:96px; top:262px; width:1408px; height:420px; } #impacto2 .umavez .pal2 { top:0; height:420px; } #impacto2 .falaG { left:96px; top:715px; width:1408px; font-size:32px; } #impacto2 .ct { transition:transform .5s var(--ease), opacity .3s; } @keyframes pulinho { to { transform:translateY(-12px); } }
+  #regsim .acoes, #flakyfix .acoes { left:96px; top:640px; } #regsim .falaG, #flakyfix .falaG, #mapa .falaG { left:96px; top:725px; width:1408px; } #mapa .falaG { top:650px; font-size:32px; }
+  .dcbox.dc.compacto .dc-row { padding:1px 4px; } .dcbox.dc.compacto .dc-row > span { padding:3px 6px; min-height:27px; } .dc.compacto .dc-grid { grid-template-columns:46px 170px 1fr 170px; } .dc-erro { padding:4px 10px; }
+  #simulador .dcbox { left:96px; top:255px; width:880px; height:420px; } #simulador .site { left:1000px; top:255px; width:504px; } #simulador .cp { height:376px; } #simulador .acoes { left:96px; top:695px; } #simulador .falaG { left:96px; top:770px; width:1408px; font-size:26px; } .sit2.rc { opacity:1; background:#fff0c9; color:#9a5b00; animation:pop .5s var(--mola); }
+  #quando .tipos { left:770px; top:262px; width:734px; gap:9px; } #quando .tipo { min-height:82px; padding:8px 22px; }
+  #selecao .linhas { left:96px; top:255px; width:1408px; display:flex; flex-direction:column; gap:12px; } #selecao .linha { display:grid; grid-template-columns:270px 440px 1fr; gap:22px; align-items:center; min-height:98px; padding:10px 24px; border-radius:14px; background:#fff; border:3px solid var(--linha); } #selecao h3 { margin:0; font:400 36px/1 var(--tit); text-transform:uppercase; color:#0A8A94; } #selecao p { margin:0; font:600 23px/1.3 var(--txt); } #selecao .q20 { display:grid; grid-template-columns:repeat(20,1fr); gap:5px; } #selecao .q20 i { height:40px; border-radius:6px; background:#e2e4e2; } #selecao .linha.on .q20 i.on { background:#1f9d55; animation:pop .35s var(--mola) both; }
+  .ops4 { left:96px; top:262px; width:470px; display:flex; flex-direction:column; gap:14px; } .ops4 button { height:102px; padding:0 24px; border-radius:16px; border:3px solid var(--tinta); background:#fff; text-align:left; font:700 31px/1.2 var(--txt); color:var(--tinta); cursor:pointer; transition:.25s; } .ops4 small { display:block; font:600 21px/1.3 var(--mono); opacity:.7; } .ops4 .on { background:var(--tinta); color:#fff; translate:12px 0; }
+  #orcam .quadro { left:610px; top:262px; width:894px; height:450px; padding:22px 28px; display:grid; grid-template-columns:1fr 210px; gap:20px; } #orcam .areas { display:flex; flex-direction:column; justify-content:space-between; } #orcam .area { display:flex; align-items:center; gap:8px; } #orcam .area b { width:150px; font:700 24px/1 var(--txt); } #orcam .area i { width:48px; height:56px; border-radius:9px; background:#e2e4e2; display:grid; place-items:center; font:700 26px/1 var(--txt); color:#fff; transition:background .2s; } #orcam .area i.run { background:#ffc400; } #orcam .area i.ok { background:#1f9d55; } #orcam .area i.nok { background:#C8102E; } #orcam .area i.esq { outline:4px dashed #C8102E; outline-offset:-2px; color:#C8102E; } #orcam .tp { text-align:center; align-self:center; font:700 24px/1.3 var(--txt); } #orcam .tp b { display:block; font:400 150px/1 var(--tit); color:var(--acento); } #orcam .falaG { left:96px; top:735px; width:1408px; }
+  #mapa .pc { cursor:pointer; } #mapa .pc rect { transition:fill .3s; } #mapa .pc text { fill:#fff; font:400 40px/1 var(--tit); pointer-events:none; } #mapa .pc:hover rect { stroke-width:9; } #mapa .st { stroke:#9aa5a8; transition:stroke .3s; } #mapa .st.on { stroke:#E08A1E; }
+  #organizar .dcbox { left:96px; top:255px; width:860px; height:530px; } #organizar .dc-row { padding:2px 4px; } #organizar .dc .dc-grid { grid-template-columns:46px 165px 1fr 130px; } #organizar .cmds { left:990px; top:255px; width:514px; display:flex; flex-direction:column; gap:10px; } #organizar .cmds .cmd { padding:12px 22px; border-radius:14px; background:#fff; border:3px solid var(--linha); } #organizar .cmds b.t { font:400 34px/1 var(--tit); text-transform:uppercase; color:#0A8A94; } #organizar .cmds p { margin:6px 0 0; font:600 22px/1.3 var(--txt); }
+  #flaky .esq, #flaky .tipos { top:262px; } #flaky .esq { height:465px; } #flaky .tipos { left:770px; width:734px; gap:15px; } #flaky .tipo { min-height:105px; }
+  #corrida .pista { left:96px; top:255px; width:1408px; height:385px; } #corrida .pista .pal2 { top:6px; height:373px; } #corrida .acoes { left:96px; top:655px; } #corrida .falaG { left:96px; top:728px; width:1408px; } #corrida .msgx { left:96px; top:778px; width:1408px; }
+  #indep .rot { top:258px; font:700 26px/1 var(--txt); } #indep .rot.a { left:96px; color:var(--acento); } #indep .rot.b { left:814px; color:var(--verde); } #indep .dcbox { top:298px; width:690px; height:350px; } #indep .dcbox.a { left:96px; } #indep .dcbox.b { left:814px; } #indep .acoes { left:96px; top:668px; } #indep .falaG { left:96px; top:748px; width:1408px; }
+  #sistemas .lista { left:96px; top:420px; width:710px; } #sistemas .lista li { font-size:26px; padding:15px 0 15px 34px; }
+  #comparador table { left:96px; top:258px; width:1408px; border-collapse:separate; border-spacing:0; background:#fff; box-shadow:var(--sombra); font:600 30px/1.2 var(--txt); } #comparador th, #comparador td { padding:17px 26px; border-bottom:1px solid var(--linha); text-align:left; width:25%; height:70px; } #comparador th { font:400 30px/1 var(--tit); text-transform:uppercase; background:var(--tinta); color:#fff; height:auto; } #comparador tr.dif td { background:#fdeaea; } #comparador tr.dif td:last-child { color:#C8102E; } #comparador tr.igual td:last-child { color:#1f7a4a; } #comparador .acoes { left:96px; top:640px; } #comparador .falaG { left:96px; top:720px; width:1408px; }
+  #relatorio .rel h4 { font-size:28px; } #relatorio .rel table { font-size:18px; } #relatorio .rel pre { font-size:17px; } #relatorio .rel .met div { font-size:17px; } #relatorio .lado { width:474px; } #relatorio .rodape { top:640px; width:474px; font-size:25px; }
+  #retjogo .sit { font-size:36px; min-height:110px; } #retjogo .exp { font-size:27px; } #retjogo .ops .btnx { font-size:32px; padding:24px 46px; } #retjogo .sit.pop2 { animation:pop .45s var(--mola); }
+  #resumo td { font-size:25px; }
+  #pratica .relogio { left:860px; top:716px; width:644px; } #pratica .dcbox { height:445px !important; } #pratica .dc.compacto .dc-grid { grid-template-columns:40px 150px 1fr 110px; }
+  #fim h1 { top:170px !important; width:1400px !important; font-size:112px !important; line-height:1.1 !important; } #fim .prox { top:790px !important; } #fim .desfile { left:-900px; top:560px; width:840px; height:200px; animation:desfile 14s linear infinite; } @keyframes desfile { to { left:1700px; } } .desfile .an { animation:pulinho .4s infinite alternate; }
 </style>
 </head>
 <body data-titulo="Teste de Software · Aula 04" data-tema="papel">
@@ -269,8 +189,9 @@
     <div class="veu"></div>
     <div class="olho en" style="--d:100">// TESTE DE SOFTWARE · AULA 04</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>REGRESSÃO</span><span class="en" style="--d:300">E TESTE</span><span class="en destaque" style="--d:420">PARALELO</span></h1>
-    <p class="sub en" style="--d:600">Como garantir que o que funcionava ontem continua funcionando hoje.</p>
-    <div class="term en term-cursor" style="--d:800">● Executar tudo · suíte Regressão</div>
+    <p class="sub en" style="--d:600">O que funcionava ontem ainda funciona hoje? <b>Clique no bug!</b></p>
+    <div class="term"><span id="capaTerm" data-cena>&gt; achei um bug...</span></div>
+    <div id="bugsC"></div>
   </section>
 
   <!-- 2 REVISAO -->
@@ -287,39 +208,37 @@
   <!-- 3 GANCHO -->
   <section class="slide impacto" id="gancho" data-nome="Consertou um, quebrou dois">
     <h1 class="mega"><span class="en">Consertou um bug.</span><br><span class="en destaque" style="--d:200">Criou dois.</span></h1>
-    <p class="sub en" style="--d:500">Toda mudança no código — por menor que seja — pode quebrar algo que já funcionava. Isso tem nome. 🔁</p>
-    <figure class="foto zoom" style="--d:300"><img src="img/conserto.png" alt="" class="img-fallback"><span class="tag">efeito colateral</span></figure>
+    <p class="sub en" style="--d:500">Qualquer mudança pode quebrar o que já funcionava.</p>
+    <div class="palco2 dir" data-cena></div>
   </section>
 
   <!-- 4 DEFINICAO -->
   <section class="slide" id="definicao" data-nome="O que é regressão">
-    <header class="cab"><span class="cod">// 1.4.1 · regressão</span><h2 class="tit enx">Teste de regressão</h2></header>
-    <p class="def en" style="--d:200">Verifica se uma <em>mudança</em> não causou efeitos indesejados em partes que <em>já funcionavam</em>.</p>
-    <div class="fonte en" style="--d:350">Base: ISTQB CTFL 4.0.1 — testes relacionados a mudanças</div>
-    <div class="grade4">
-      <div class="card canto" data-s="1"><div class="icw" data-ic="codigo"></div><h3>Correção de bug</h3><p>O conserto mexe em código compartilhado.</p></div>
-      <div class="card canto" data-s="2"><div class="icw" data-ic="foguete"></div><h3>Nova funcionalidade</h3><p>Uma regra nova conflita com uma antiga.</p></div>
-      <div class="card canto" data-s="3"><div class="icw" data-ic="repete"></div><h3>Refatoração</h3><p>“Só limpei o código”… e mudou o comportamento.</p></div>
-      <div class="card canto" data-s="4"><div class="icw" data-ic="nuvem"></div><h3>Ambiente</h3><p>Nova versão de biblioteca, banco ou sistema.</p></div>
+    <header class="cab"><span class="cod">// 1.4.1 · regressão · clique</span><h2 class="tit enx">Teste de regressão</h2></header>
+    <p class="def en" style="--d:200">Mudou algo? Teste de novo o que <em>já funcionava</em>.</p>
+    <div class="palco2 dir" data-cena></div>
+    <div class="tipos">
+      <div class="tipo" data-s="1"><h3>Conserto</h3><p>Arrumou um bug.</p></div>
+      <div class="tipo" data-s="2"><h3>Regra nova</h3><p>Criou algo novo.</p></div>
+      <div class="tipo" data-s="3"><h3>Limpeza</h3><p>Só arrumou o código (refatoração).</p></div>
+      <div class="tipo" data-s="4"><h3>Ambiente</h3><p>Trocou o navegador ou o banco.</p></div>
     </div>
   </section>
 
   <!-- 5 RETESTE -->
   <section class="slide" id="reteste" data-nome="Reteste × regressão">
     <header class="cab"><span class="cod">// não confunda</span><h2 class="tit enx">Reteste × regressão</h2></header>
-    <div class="grade2">
-      <div class="card canto enx" style="--d:200"><div class="icw" data-ic="alvo"></div><h3>Reteste (confirmação)</h3><p class="q">“O bug que corrigimos sumiu?”</p><p>Repete o teste que <b>falhou</b>, depois da correção. Foco: aquele defeito.</p></div>
-      <div class="card canto enr" style="--d:350"><div class="icw" data-ic="olho"></div><h3>Regressão</h3><p class="q">“A correção quebrou outra coisa?”</p><p>Roda testes que <b>passavam</b>, em volta da mudança. Foco: efeitos colaterais.</p></div>
-    </div>
-    <p class="rodape" data-s="1">✅ Depois de corrigir um bug, faça os dois: primeiro o reteste, depois a regressão.</p>
+    <div class="card canto dA enx" style="--d:200"><h3>Reteste</h3><p>“O bug que arrumamos <b>sumiu</b>?”</p><div class="palco2 sA" data-cena></div></div>
+    <div class="card canto dB enr" style="--d:350"><h3>Regressão</h3><p>“O conserto <b>quebrou</b> outra coisa?”</p><div class="palco2 sB" data-cena></div></div>
+    <p class="falaG baixo" data-s="1">✅ Arrumou um bug? Faça os dois: primeiro o reteste, depois a regressão.</p>
   </section>
 
   <!-- SÓ RETESTE x REGRESSÃO -->
-  <section class="slide" id="regsim" data-nome="Simulação: só reteste × regressão">
-    <header class="cab"><span class="cod">// simulação · Escola Nota10 · bug #12 corrigido</span><h2 class="tit enx">Só reteste ou regressão também?</h2></header>
-    <div class="lado2 l1 painelx en" style="--d:150"><h3>🎯 Só reteste</h3><p class="sub2">Corrigiram o arredondamento da média (bug #12). Retesta só ele e publica.</p><div class="gradex" id="rgA"></div><div class="stx" id="rgAst">1 teste: o do bug #12.</div><button class="btnx cheio" id="rgAbtn">▶ Retestar e publicar</button></div>
-    <div class="lado2 l2 painelx en" style="--d:250"><h3>🛡️ Reteste + regressão</h3><p class="sub2">Retesta o bug #12 <b>e</b> roda os 9 testes que já passavam.</p><div class="gradex" id="rgB"></div><div class="stx" id="rgBst">10 testes: o do bug + 9 de regressão.</div><button class="btnx verde" id="rgBbtn">▶ Rodar os 10</button></div>
-    <p class="msgx" data-s="1" style="left:96px;top:690px;width:1408px">💡 A correção mexeu em <code>calcular_media</code>, que o boletim e a situação também usam. O <b>reteste</b> confirma o conserto; a <b>regressão</b> pega o que o conserto quebrou <b>antes</b> do usuário.</p>
+  <section class="slide" id="regsim" data-nome="Simulação: testar só o bug?">
+    <header class="cab"><span class="cod">// simulação · Escola Nota10</span><h2 class="tit enx">O que testar antes de publicar?</h2></header>
+    <div class="palco2 fio" data-cena></div>
+    <div class="acoes en" style="--d:300"><button class="btnx verm" data-k="0">▶ Só o bug consertado</button><button class="btnx verde" data-k="1">▶ O bug e todo o resto</button></div>
+    <p class="falaG" data-cena>O bug da média foi consertado. O que você testa antes de publicar?</p>
   </section>
 
   <!-- JOGO RETESTE x REGRESSÃO -->
@@ -336,73 +255,48 @@
 
 
   <!-- 6 SIMULADOR -->
-  <section class="slide" id="simulador" data-nome="Simulador de regressão">
+  <section class="slide" id="simulador" data-nome="Uma regressão nascendo">
     <header class="cab"><span class="cod">// simulação · Escola Nota10</span><h2 class="tit enx">Veja uma regressão nascer</h2></header>
-    <div class="dcbox en" style="--d:200" id="dcSim"></div>
-    <div class="ctrl2 en" style="--d:300">
-      <button class="btn at" data-ver="v1">URL base: v1 · original</button>
-      <button class="btn" data-ver="v2">URL base: v2 · nova regra</button>
-      <button class="btn" data-ver="v3">URL base: v3 · corrigida</button>
-      <button class="btn run" id="simRodar">▶ Executar tudo</button>
-    </div>
-    <p class="msg" id="simMsg">A v2 traz uma regra nova: média de 4 a 5,9 = Recuperação. Rode a suíte de regressão em cada versão.</p>
+    <div class="dcbox compacto en" style="--d:200" id="dcSim"></div>
+    <div class="janela site en" style="--d:300"><div class="aba"><i></i><i></i><i></i><span class="end">v1</span></div><div class="cp" data-cena></div></div>
+    <div class="acoes en" style="--d:400"><button class="btnx" data-k="0">▶ v1 · original</button><button class="btnx" data-k="1">▶ v2 · regra nova</button><button class="btnx" data-k="2">▶ v3 · corrigida</button></div>
+    <p class="falaG" data-cena>A escola criou a <b>Recuperação</b>: média de 4 até 5,9. Rode a mesma suíte nas 3 versões.</p>
   </section>
 
   <!-- 7 QUANDO -->
   <section class="slide" id="quando" data-nome="Quando rodar">
-    <header class="cab"><span class="cod">// gatilhos</span><h2 class="tit enx">Quando rodar a regressão?</h2></header>
-    <div class="grade3">
-      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="ok"></div><h3>Após corrigir bug</h3><p>Junto com o reteste.</p></div>
-      <div class="card canto pop" style="--d:200"><div class="icw" data-ic="foguete"></div><h3>Nova funcionalidade</h3><p>Antes de juntar na branch principal.</p></div>
-      <div class="card canto pop" style="--d:300"><div class="icw" data-ic="caneta"></div><h3>Refatoração</h3><p>Prova que o comportamento não mudou.</p></div>
-      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="pasta"></div><h3>Atualizar algo de fora</h3><p>Nova versão do navegador, do banco, de uma biblioteca…</p></div>
-      <div class="card canto pop" style="--d:500"><div class="icw" data-ic="nuvem"></div><h3>Mudar configuração</h3><p>Servidor, variável de ambiente, infraestrutura.</p></div>
-      <div class="card canto pop" style="--d:600"><div class="icw" data-ic="selo"></div><h3>Antes de cada release</h3><p>A última rede de proteção antes do usuário.</p></div>
+    <header class="cab"><span class="cod">// mudou, testou</span><h2 class="tit enx">Quando rodar a regressão?</h2></header>
+    <div class="palco2 esq" data-cena></div>
+    <div class="tipos en" style="--d:200">
+      <div class="tipo"><h3>Bug</h3><p>Consertou um bug.</p></div>
+      <div class="tipo"><h3>Novidade</h3><p>Criou uma tela ou uma regra.</p></div>
+      <div class="tipo"><h3>Limpeza</h3><p>Reorganizou o código.</p></div>
+      <div class="tipo"><h3>Versão</h3><p>Atualizou o navegador ou o banco.</p></div>
+      <div class="tipo"><h3>Servidor</h3><p>Mudou uma configuração.</p></div>
+      <div class="tipo"><h3>Entrega</h3><p>Vai entregar para o cliente.</p></div>
     </div>
   </section>
 
   <!-- 8 SELECAO -->
-  <section class="slide" id="selecao" data-nome="Estratégias de seleção">
-    <header class="cab"><span class="cod">// rodar tudo sempre?</span><h2 class="tit enx">Quais testes rodar?</h2></header>
-    <div class="linhas">
-      <div class="linha" data-s="1"><h3>Tudo</h3><p>A suíte inteira. Mais seguro, mais lento e mais caro.</p><div class="custo"><i style="width:100%"></i></div></div>
-      <div class="linha" data-s="2"><h3>Por risco</h3><p>Primeiro o que dá mais prejuízo se quebrar: pagamento, login, notas.</p><div class="custo"><i style="width:55%"></i></div></div>
-      <div class="linha" data-s="3"><h3>Análise de impacto</h3><p>Só o que depende do código alterado.</p><div class="custo"><i style="width:35%"></i></div></div>
-      <div class="linha" data-s="4"><h3>Por prioridade</h3><p>Ordena por importância e roda até onde der tempo.</p><div class="custo"><i style="width:45%"></i></div></div>
-      <div class="linha" data-s="5"><h3>Smoke</h3><p>Checagem rápida: o sistema liga e o básico funciona?</p><div class="custo"><i style="width:12%"></i></div></div>
-    </div>
+  <section class="slide" id="selecao" data-nome="Quais testes rodar">
+    <header class="cab"><span class="cod">// cada quadrado é um teste · clique</span><h2 class="tit enx">Rodar todos ou só alguns?</h2></header>
+    <div class="linhas"></div>
   </section>
 
   <!-- ORÇAMENTO DE TEMPO -->
   <section class="slide" id="orcam" data-nome="Simulação: 10 minutos até a entrega">
-    <header class="cab"><span class="cod">// simulação · a release sai em 10 minutos</span><h2 class="tit enx">10 minutos: o que rodar?</h2></header>
-    <div class="estr en" style="--d:150" id="orEstr"></div>
-    <div class="pal painelx en" style="--d:250"><div class="rel" id="orRel">⏱️ 0 / 10 min</div><div class="gradex" id="orGrade"></div><div class="stx" id="orSt">A suíte tem 30 casos de 1 min cada (30 min). Há um bug escondido no <b>cálculo de notas</b>. Contorno amarelo = área de risco alto. Escolha uma estratégia.</div></div>
-    <p class="msgx" data-s="1">💡 Não dá para rodar tudo sempre. Por <b>risco</b> e por <b>impacto</b>, a equipe gasta o tempo onde o prejuízo seria maior. O <b>smoke</b> é ótimo para saber se o sistema liga, mas não procura bugs a fundo.</p>
+    <header class="cab"><span class="cod">// simulação · faltam 10 minutos</span><h2 class="tit enx">Só 10 minutos: o que rodar?</h2></header>
+    <div class="ops4 en" style="--d:200"><button data-e="0">Todos, em ordem<small>do 1 ao 30</small></button><button data-e="1">Só o básico<small>smoke</small></button><button data-e="2">O mais perigoso<small>por risco</small></button><button data-e="3">O que mudou<small>análise de impacto</small></button></div>
+    <div class="painelx quadro en" style="--d:300" data-cena></div>
+    <p class="falaG" data-cena>São 30 testes de 1 minuto. Alguém mexeu nas <b>notas</b> e há um bug escondido. Escolha!</p>
   </section>
 
 
   <!-- 9 MAPA DE IMPACTO -->
   <section class="slide" id="mapa" data-nome="Mapa de impacto">
-    <header class="cab"><span class="cod">// interativo · análise de impacto</span><h2 class="tit enx">O que eu preciso retestar?</h2></header>
-    <svg class="g" viewBox="0 0 920 520" id="grafo">
-      <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9a9a90"/></marker></defs>
-      <line x1="200" y1="90" x2="200" y2="215" data-de="login" data-para="cadastro"/>
-      <line x1="200" y1="265" x2="430" y2="390" data-de="cadastro" data-para="boletim"/>
-      <line x1="660" y1="90" x2="660" y2="215" data-de="notas" data-para="media"/>
-      <line x1="660" y1="265" x2="470" y2="390" data-de="media" data-para="boletim"/>
-      <line x1="560" y1="415" x2="720" y2="415" data-de="boletim" data-para="email"/>
-      <line x1="450" y1="440" x2="450" y2="470" data-de="boletim" data-para="relatorio"/>
-      <g class="no" data-n="login"><rect x="100" y="40" width="200" height="50" rx="12"/><text x="200" y="66">LOGIN</text></g>
-      <g class="no" data-n="cadastro"><rect x="80" y="215" width="240" height="50" rx="12"/><text x="200" y="241">CADASTRO ALUNO</text></g>
-      <g class="no" data-n="notas"><rect x="560" y="40" width="200" height="50" rx="12"/><text x="660" y="66">LANÇAR NOTAS</text></g>
-      <g class="no" data-n="media"><rect x="540" y="215" width="240" height="50" rx="12"/><text x="660" y="241">CÁLCULO DA MÉDIA</text></g>
-      <g class="no" data-n="boletim"><rect x="340" y="390" width="220" height="50" rx="12"/><text x="450" y="416">BOLETIM</text></g>
-      <g class="no" data-n="email"><rect x="720" y="390" width="180" height="50" rx="12"/><text x="810" y="416">E-MAIL PAIS</text></g>
-      <g class="no" data-n="relatorio"><rect x="350" y="470" width="200" height="46" rx="12"/><text x="450" y="494">RELATÓRIO</text></g>
-    </svg>
-    <div class="lado card canto en" style="--d:300"><div class="icw" data-ic="alvo"></div><h3 id="mapaTit">Clique num módulo</h3><p id="mapaTxt">Finja que você alterou esse módulo. As setas mostram quem depende dele — esses também precisam de regressão.</p></div>
-    <div class="leg en" style="--d:400">■ vermelho = alterado<br>■ laranja = afetado: retestar</div>
+    <header class="cab"><span class="cod">// análise de impacto · clique em uma peça</span><h2 class="tit enx">Mexi aqui. O que testar?</h2></header>
+    <div class="palco2 fio" data-cena></div>
+    <p class="falaG" data-cena>A seta quer dizer: “a próxima peça <b>usa</b> esta”. Clique na peça que você mudou.</p>
   </section>
 
   <!-- 10 QUIZ 1 -->
@@ -412,34 +306,34 @@
     <div class="quizbox en" style="--d:200" data-quiz='[
       {"p":"Corrigiram o bug do desconto e você roda de novo o teste que falhou. Isso é…","o":["Regressão","Reteste (confirmação)","Smoke","Teste beta"],"c":1,"e":"Reteste confirma que o defeito corrigido sumiu."},
       {"p":"Depois da correção, você roda os testes de carrinho, frete e pagamento que já passavam. Isso é…","o":["Reteste","Regressão","Teste de aceitação","Teste alfa"],"c":1,"e":"Regressão procura efeitos colaterais da mudança."},
-      {"p":"Você alterou o cálculo da média. Pela análise de impacto, deve retestar…","o":["Só o login","A média e tudo que depende dela (boletim, relatório…)","Nada, foi uma mudança pequena","Só a tela inicial"],"c":1,"e":"Siga as dependências a partir do que mudou."},
+      {"p":"Você alterou o cálculo da média. Pela análise de impacto, deve retestar…","o":["Só o login","A média e tudo que depende dela (boletim, e-mail…)","Nada, foi uma mudança pequena","Só a tela inicial"],"c":1,"e":"Siga as dependências a partir do que mudou."},
       {"p":"Uma checagem rápida para ver se o sistema “liga” e o básico funciona é o teste…","o":["De estresse","Smoke","De recuperação","Exaustivo"],"c":1,"e":"Smoke test: rápido e superficial, roda antes do resto."}
     ]'></div>
   </section>
 
   <!-- 11 ORGANIZAR -->
   <section class="slide" id="organizar" data-nome="Organizando as suítes">
-    <header class="cab"><span class="cod">// DEV CODE</span><h2 class="tit enx">Organizando a regressão</h2></header>
+    <header class="cab"><span class="cod">// DEV CODE · clique</span><h2 class="tit enx">Organizando a regressão</h2></header>
     <div class="dcbox en" style="--d:200" id="dcOrg"></div>
     <div class="cmds">
-      <div class="cmd" data-s="1"><b class="t">Suíte Smoke</b><p>3 ou 4 casos rápidos: o site abre, o login funciona. Roda primeiro.</p></div>
-      <div class="cmd" data-s="2"><b class="t">Suíte Regressão</b><p>Um caso para cada bug que já aconteceu. Ele nunca pode voltar.</p></div>
-      <div class="cmd" data-s="3"><b class="t">Executar caso · suíte · tudo</b><p>Do menor ao maior. Antes de entregar: <b>Executar tudo</b>.</p></div>
-      <div class="cmd" data-s="4"><b class="t">Pular</b><p>Marca uma etapa para não rodar agora — sem apagar.</p></div>
+      <div class="cmd" data-s="1"><b class="t">Suíte Smoke</b><p>Poucos casos rápidos: o site abre? O login funciona?</p></div>
+      <div class="cmd" data-s="2"><b class="t">Suíte Regressão</b><p>Um caso para cada bug que já aconteceu.</p></div>
+      <div class="cmd" data-s="3"><b class="t">Executar tudo</b><p>Roda todas as suítes. Faça antes de entregar.</p></div>
+      <div class="cmd" data-s="4"><b class="t">Pular</b><p>A etapa não roda agora, mas não é apagada.</p></div>
     </div>
   </section>
 
   <!-- 12 RELATORIO -->
   <section class="slide" id="relatorio" data-nome="O relatório">
-    <header class="cab"><span class="cod">// relatorios/relatorio-AAAA-MM-DD_HH-mm-ss.html</span><h2 class="tit enx">O relatório da execução</h2></header>
+    <header class="cab"><span class="cod">// fica na pasta relatorios/</span><h2 class="tit enx">O relatório da execução</h2></header>
     <div class="rel en" style="--d:200">
       <h4>Relatório de execução</h4>
-      <div class="met"><div><b>42</b>etapas</div><div class="p"><b>40</b>passou</div><div class="f"><b>1</b>falhou</div><div><b>1</b>pulou</div><div><b>18.420 ms</b>duração</div></div>
-      <div class="barra"><i class="bp" id="relP"></i><i class="bf" id="relF"></i></div>
+      <div class="met" data-cena><div><b>42</b>etapas</div><div class="p"><b>40</b>passou</div><div class="f"><b>1</b>falhou</div><div><b>1</b>pulou</div><div><b>18 s</b>duração</div></div>
+      <div class="barra" data-cena><i class="bp" id="relP"></i><i class="bf" id="relF"></i></div>
       <table><thead><tr><th>Etapa</th><th>Comando</th><th>Alvo</th><th>Valor</th><th>Resultado</th></tr></thead><tbody>
         <tr><td>5</td><td>click</td><td>id=calcular</td><td></td><td>passou</td></tr>
         <tr class="falhou"><td>6</td><td>assertText</td><td>id=resultado</td><td>Média: 6,0</td><td>falhou</td></tr></tbody></table>
-      <div class="cap"><div class="shot"></div><pre>Texto diferente. Esperado: "Média: 6,0"; encontrado: "Média: 14,0".</pre></div>
+      <div class="cap"><div class="shot"></div><pre data-cena>Texto diferente. Esperado: "Média: 6,0"; encontrado: "Média: 14,0".</pre></div>
     </div>
     <div class="lado card canto enr" style="--d:400"><div class="icw" data-ic="olho"></div><h3>Evidência</h3><p>Cada falha vem com a <b>mensagem em português</b> e uma <b>captura da tela</b> no momento do erro.</p></div>
     <p class="rodape" data-s="1">🔁 Rotina da dupla: <b>Executar tudo</b> → abrir o relatório → só depois clicar em <b>Enviar</b> (git).</p>
@@ -447,78 +341,72 @@
 
   <!-- 13 FLAKY -->
   <section class="slide" id="flaky" data-nome="Testes instáveis">
-    <header class="cab"><span class="cod">// inimigo da regressão</span><h2 class="tit enx">Testes instáveis (flaky)</h2></header>
-    <div class="grade4">
-      <div class="card canto" data-s="1"><div class="icw" data-ic="relogio"></div><h3>Pausa fixa</h3><p><b>Pausar 2000 ms</b> esperando a página. Às vezes ela demora 2,5 s.</p></div>
-      <div class="card canto" data-s="2"><div class="icw" data-ic="repete"></div><h3>Ordem</h3><p>Um caso depende do login ou da lista de outro caso.</p></div>
-      <div class="card canto" data-s="3"><div class="icw" data-ic="nuvem"></div><h3>Rede</h3><p>Site lento ou internet do laboratório instável.</p></div>
-      <div class="card canto" data-s="4"><div class="icw" data-ic="codigo"></div><h3>Localizador frágil</h3><p><code>xpath=/html/body/div[2]…</code> quebra com qualquer mudança.</p></div>
+    <header class="cab"><span class="cod">// teste instável (flaky) · clique</span><h2 class="tit enx">Ora passa, ora falha</h2></header>
+    <div class="palco2 esq" data-cena></div>
+    <div class="tipos">
+      <div class="tipo" data-s="1"><h3>Pausa fixa</h3><p>Espera 2 segundos. A página demorou 3.</p></div>
+      <div class="tipo" data-s="2"><h3>Ordem</h3><p>Um caso precisa do outro para passar.</p></div>
+      <div class="tipo" data-s="3"><h3>Rede</h3><p>A internet caiu no meio do teste.</p></div>
+      <div class="tipo" data-s="4"><h3>Endereço</h3><p>O botão mudou de lugar. Use <b>id=</b>.</p></div>
     </div>
-    <div class="moeda en" style="--d:400"><button class="btn run" id="btnFlaky">▶ Rodar 10×</button><div class="bolas" id="bolasFlaky"></div><p id="txtFlaky">Mesmo código, mesmo teste…</p></div>
-    <p class="trat" data-s="5">🧹 Tratamento: troque Pausar por <b>Aguardar elemento</b>, use <b>id=</b>, faça cada caso independente — não fique só rodando de novo até passar.</p>
+    <p class="falaG baixo" data-s="5">Conserte a causa. Não fique rodando de novo até passar!</p>
   </section>
 
   <!-- CONSERTANDO O FLAKY -->
   <section class="slide" id="flakyfix" data-nome="Simulação: consertando o flaky">
-    <header class="cab"><span class="cod">// simulação · DEV CODE</span><h2 class="tit enx">Pausa fixa × esperar o elemento</h2></header>
-    <div class="lado2 l1 painelx en" style="--d:150"><h3>⏸️ Pausar 2000 ms</h3><p class="sub2">Espera sempre 2 s e depois clica em “Calcular”. A página às vezes demora mais.</p><div class="gradex" id="fxA"></div><div class="stx" id="fxAst">10 execuções.</div><button class="btnx cheio" id="fxAbtn">▶ Rodar 10×</button></div>
-    <div class="lado2 l2 painelx en" style="--d:250"><h3>👀 Esperar elemento aparecer</h3><p class="sub2">Espera <b>até</b> o botão “Calcular” existir (máx. 10 s) e clica na hora.</p><div class="gradex" id="fxB"></div><div class="stx" id="fxBst">As mesmas 10 execuções.</div><button class="btnx verde" id="fxBbtn">▶ Rodar 10×</button></div>
-    <p class="msgx" data-s="1" style="left:96px;top:690px;width:1408px">💡 A pausa fixa erra dos dois jeitos: quando a página é rápida, <b>perde tempo</b>; quando é lenta, <b>falha sem bug</b>. Esperar o elemento é mais rápido <b>e</b> confiável.</p>
+    <header class="cab"><span class="cod">// simulação · DEV CODE</span><h2 class="tit enx">Pausar ou esperar aparecer?</h2></header>
+    <div class="palco2 fio" data-cena></div>
+    <div class="acoes en" style="--d:300"><button class="btnx verm" data-k="0">▶ Pausar 2 segundos</button><button class="btnx verde" data-k="1">▶ Esperar o botão aparecer</button></div>
+    <p class="falaG" data-cena>A página demora um tempo diferente a cada vez. Qual comando funciona sempre?</p>
   </section>
 
 
   <!-- 14 IMPACTO -->
-  <section class="slide impacto" id="impacto2" data-nome="E se demorar?">
-    <h1 class="mega"><span class="en">2.000 testes em fila:</span><br><span class="en destaque" style="--d:200">40 minutos.</span></h1>
-    <p class="sub en" style="--d:500">Ninguém espera 40 minutos a cada alteração. E se rodássemos vários ao mesmo tempo? 🏎️</p>
+  <section class="slide" id="impacto2" data-nome="Um teste por vez demora">
+    <header class="cab"><span class="cod">// o problema</span><h2 class="tit enx">Um teste por vez demora</h2></header>
+    <div class="palco2 umavez" data-cena></div>
+    <p class="falaG" data-cena>O robô abre o navegador e faz um teste. Os outros esperam.</p>
   </section>
 
   <!-- 15 CORRIDA -->
   <section class="slide" id="corrida" data-nome="Execução paralela">
-    <header class="cab"><span class="cod">// 1.4.6 · paralelo (execução)</span><h2 class="tit enx">Serial × paralelo</h2></header>
-    <div class="pistas" id="pistas"></div>
-    <div class="painel en" style="--d:300">
-      <div class="tempo"><span id="tempoCorrida">0</span><small>s</small></div>
-      <p>tempo simulado</p>
-      <button class="btn" data-w="1">1 worker</button>
-      <button class="btn" data-w="4">4 workers</button>
-    </div>
-    <p class="cmd en" style="--d:400">No mercado: o <b>Selenium Grid</b> roda os testes em várias máquinas e navegadores ao mesmo tempo. O DEV CODE roda <b>um caso por vez</b>, em ordem.</p>
+    <header class="cab"><span class="cod">// 1.4.6 · execução paralela</span><h2 class="tit enx">Em fila × ao mesmo tempo</h2></header>
+    <div class="palco2 pista" data-cena></div>
+    <div class="acoes en" style="--d:300"><button class="btnx verde" id="corGo">▶ Dar a largada</button></div>
+    <p class="falaG" data-cena>São os mesmos 8 testes. Quem termina primeiro?</p>
+    <p class="msgx" data-s="1">O <b>Selenium Grid</b> faz isso em várias máquinas. O DEV CODE roda <b>um caso por vez</b>.</p>
   </section>
 
   <!-- 16 INDEPENDENCIA -->
-  <section class="slide" id="indep" data-nome="Requisito: independência">
-    <header class="cab"><span class="cod">// FIRST · o “I”</span><h2 class="tit enx">Casos independentes</h2></header>
-    <div class="rot a en" style="--d:150">✗ DEPENDE DO CASO ANTERIOR</div>
-    <div class="rot b en" style="--d:250">✓ FAZ O PRÓPRIO LOGIN</div>
+  <section class="slide" id="indep" data-nome="Casos independentes">
+    <header class="cab"><span class="cod">// cada caso se vira sozinho</span><h2 class="tit enx">Casos independentes</h2></header>
+    <div class="rot a en" style="--d:150">Caso A: conta com o login de outro caso</div>
+    <div class="rot b en" style="--d:250">Caso B: faz o próprio login</div>
     <div class="dcbox compacto a enx" style="--d:200" id="dcDep"></div>
     <div class="dcbox compacto b enr" style="--d:300" id="dcInd"></div>
-    <p class="rodape" data-s="1">⚠️ No DEV CODE os casos de uma execução <b>compartilham a sessão do navegador</b>: o caso da esquerda só passa porque outro fez login antes. Rode-o sozinho (ou em outra ordem) e ele falha.</p>
+    <div class="acoes en" style="--d:400"><button class="btnx" data-k="0">▶ Rodar depois do caso de login</button><button class="btnx verm" data-k="1">▶ Rodar sozinho</button></div>
+    <p class="falaG" data-cena>Os dois casos querem abrir a lista de alunos. Rode dos dois jeitos.</p>
   </section>
 
   <!-- 17 SISTEMAS -->
   <section class="slide" id="sistemas" data-nome="Teste paralelo de sistemas">
-    <header class="cab"><span class="cod">// 1.4.6 · paralelo (sistemas)</span><h2 class="tit enx">Sistema antigo × novo</h2></header>
-    <p class="def en" style="--d:200">O sistema <em>novo</em> e o <em>antigo</em> rodam ao mesmo tempo, com as <em>mesmas entradas</em>. As saídas são comparadas.</p>
+    <header class="cab"><span class="cod">// 1.4.6 · paralelo de sistemas · clique</span><h2 class="tit enx">Sistema antigo × novo</h2></header>
+    <p class="def en" style="--d:200">Os dois recebem a <em>mesma entrada</em>. A resposta tem que ser <em>igual</em>.</p>
     <ul class="lista">
-      <li data-s="1">Usado em <b>migrações</b>: trocar o sistema legado por um novo</li>
-      <li data-s="2">Exemplos: folha de pagamento, notas, cálculo de impostos</li>
-      <li data-s="3">Diferença = bug no novo… <b>ou</b> no antigo!</li>
-      <li data-s="4">Custo: manter dois sistemas e conferir resultados</li>
-      <li data-s="5">No DEV CODE: mesma suíte, só troque a <b>URL base</b></li>
+      <li data-s="1">Usado para <b>trocar</b> um sistema velho por um novo</li>
+      <li data-s="2">Exemplos: notas, salários e impostos</li>
+      <li data-s="3">Deu diferente? O bug pode estar no novo <b>ou</b> no antigo</li>
+      <li data-s="4">No DEV CODE: mesma suíte, só troque a <b>URL base</b></li>
     </ul>
-    <figure class="foto zoom" style="--d:250"><img src="img/paralelo.png" alt="" class="img-fallback"><span class="tag">mesma entrada, mesma saída?</span></figure>
+    <div class="palco2 dir" data-cena></div>
   </section>
 
   <!-- 18 COMPARADOR -->
   <section class="slide" id="comparador" data-nome="Comparador">
-    <header class="cab"><span class="cod">// interativo</span><h2 class="tit enx">Compare as saídas</h2></header>
-    <table>
-      <thead><tr><th>Notas</th><th>Antigo</th><th>Novo</th><th>Status</th></tr></thead>
-      <tbody id="tabComp"></tbody>
-    </table>
-    <div class="lado card canto en" style="--d:300"><div class="icw" data-ic="olho"></div><h3>Migração do boletim</h3><p>Mesmas notas no <b>/antigo/</b> e no <b>/novo/</b> do Escola Nota10.</p><button class="btn run" id="btnComparar">⚖ Comparar</button><p class="dica">No DEV CODE: rode a suíte com cada URL base e compare os dois relatórios.</p></div>
-    <p class="veredito" id="veredito">Clique em comparar e discuta: onde está o bug — no novo ou no antigo?</p>
+    <header class="cab"><span class="cod">// simulação · boletim antigo e boletim novo</span><h2 class="tit enx">Ache a diferença</h2></header>
+    <table data-cena><thead><tr><th>Notas</th><th>Antigo</th><th>Novo</th><th>Igual?</th></tr></thead><tbody></tbody></table>
+    <div class="acoes en" style="--d:300"><button class="btnx verde" id="btnComparar">▶ Rodar nos dois sistemas</button></div>
+    <p class="falaG" data-cena>As mesmas notas entram nos dois sistemas. Será que a resposta é igual?</p>
   </section>
 
   <!-- 19 RESUMO -->
@@ -563,12 +451,15 @@
   <!-- 22 FIM -->
   <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
     <h1 class="mega"><span class="en">O bug que já aconteceu</span><br><span class="en destaque" style="--d:200" data-digita="não pode voltar." data-atraso="600"></span></h1>
+    <div class="desfile"></div>
     <p class="prox en" style="--d:900">Próxima aula → Técnicas: <b>performance, estresse e recuperação</b></p>
   </section>
 
 </div>
 <script src="deck/deck.js?v=2"></script>
 <script src="deck/devcode.js"></script>
+<script src="deck/anima.js"></script>
+<script src="deck/desenhos.js"></script>
 <script>
   function confete(n = 60) {
     const cores = ["#D7141D", "#0A8A94", "#1a1a1a", "#C26A00"];
@@ -599,7 +490,7 @@
       }
       const q = qs[i];
       box.innerHTML = `<div class="pergunta">${q.p}</div>
-        <div class="ops">${q.o.map((o, k) => `<button data-k="${k}"><b>${"ABCD"[k]}</b>${o}</button>`).join("")}</div>
+        <div class="ops">${q.o.map((o, k) => `<button style="--i:${k}" data-k="${k}"><b>${"ABCD"[k]}</b>${o}</button>`).join("")}</div>
         <div class="explica"></div>
         <div class="nav"><span>Pergunta ${i + 1} de ${qs.length} · ${pts} ponto(s)</span><button data-prox>Próxima →</button></div>`;
       const bts = box.querySelectorAll(".ops button");
@@ -619,146 +510,8 @@
     render();
   });
 
-  /* DEV CODE */
   const SITE = "https://lais666.github.io/tsf-site-pratica";
-  /* Simulador de regressão: mesma suíte em v1, v2 e v3 */
-  const CASOS_REG = ["6 aprova", "10 aprova", "2 reprova", "Nota 11 dá erro", "Nota em texto dá erro"];
-  const RES_VER = {
-    v1: { casos: CASOS_REG, ok: [1, 1, 1, 1, 1], msg: "✅ v1: todos os casos passam. Essa é a linha de base." },
-    v2: { casos: [...CASOS_REG, "5 → Recuperação (novo)"], ok: [0, 0, 1, 1, 1, 1], msg: "💥 <b>Regressão!</b> O caso novo passou, mas “6 aprova” e “10 aprova” quebraram: a regra de recuperação foi colocada ANTES da de aprovação. Mensagem: <code>Texto diferente. Esperado: \"Aprovado\"; encontrado: \"Recuperação\".</code>" },
-    v3: { casos: [...CASOS_REG, "5 → Recuperação (novo)"], ok: [1, 1, 1, 1, 1, 1], msg: "🏆 <b>v3:</b> ordem corrigida. A regra nova funciona e as antigas continuam passando." }
-  };
-  const ETAPAS_6 = [["Abrir página", "componente-media.html", ""], ["Digitar", "id=n1", "6"], ["Digitar", "id=n2", "6"], ["Digitar", "id=n3", "6"], ["Clicar", "id=calcular", ""], ["Verificar texto", "id=situacao", "Aprovado"]];
-  const dcSim = document.getElementById("dcSim");
-  let ver = "v1";
-  function montaSim() { DC.montar(dcSim, { url: SITE + "/" + ver + "/", suites: [{ nome: "Regressão", casos: RES_VER[ver].casos }, { nome: "Smoke", casos: ["Site abre", "Login válido"] }], caso: "6 aprova", etapas: ETAPAS_6 }); }
-  montaSim();
-  document.querySelectorAll("#simulador [data-ver]").forEach(b => b.onclick = e => {
-    e.stopPropagation(); ver = b.dataset.ver;
-    document.querySelectorAll("#simulador [data-ver]").forEach(x => x.classList.toggle("at", x === b));
-    montaSim(); DC.url(dcSim, SITE + "/" + ver + "/");
-    document.getElementById("simMsg").textContent = "URL base trocada para " + ver + ". Rode a suíte!";
-  });
-  document.getElementById("simRodar").onclick = e => {
-    e.stopPropagation(); DC.limpar(dcSim);
-    const r = RES_VER[ver], casos = dcSim.querySelectorAll(".dc-caso");
-    dcSim.querySelector('.dc-btn[data-b="tudo"]').classList.add("on");
-    DC.status(dcSim, "Executando todas as suítes…", "info");
-    r.ok.forEach((ok, i) => setTimeout(() => { casos.forEach(x => x.classList.remove("sel")); casos[i].classList.add("sel", ok ? "passou" : "falhou"); }, 300 + i * 380));
-    setTimeout(() => {
-      const f = r.ok.filter(x => !x).length;
-      DC.status(dcSim, f ? `Execução concluída: ${f} caso(s) falharam. Relatório salvo em relatorios/.` : "Execução concluída: todos os casos passaram. Relatório salvo em relatorios/.", f ? "erro" : "ok");
-      document.getElementById("simMsg").innerHTML = r.msg;
-      if (!f && ver === "v3") confete(70);
-    }, 400 + r.ok.length * 380);
-  };
-
-  DC.montar(document.getElementById("dcOrg"), { url: SITE + "/v1/", suites: [{ nome: "Smoke", casos: ["Site abre", "Login válido"] }, { nome: "Regressão", casos: ["Média 6 aprova (bug Aula 01)", "Nota 11 dá erro (bug Aula 01)", "Média 6,8,4 = 6,0"] }, { nome: "Cadastro", casos: ["Aparece na lista"] }], suiteSel: 1, casoSel: 0, caso: "Média 6 aprova (bug Aula 01)", etapas: ETAPAS_6 });
-  Deck.on("relatorio", { entra() { setTimeout(() => { document.getElementById("relP").style.width = "95%"; document.getElementById("relF").style.width = "2.5%"; }, 400); }, sai() { document.getElementById("relP").style.width = "0"; document.getElementById("relF").style.width = "0"; } });
-  DC.montar(document.getElementById("dcDep"), { url: SITE + "/v1/", lateral: false, caso: "Listar alunos", etapas: [["Abrir página", "alunos.html", ""], ["Verificar título", "", "Escola Nota10 — Alunos"], ["Verificar visível", "id=lista", ""]] });
-  DC.montar(document.getElementById("dcInd"), { url: SITE + "/v1/", lateral: false, caso: "Listar alunos", etapas: [["Digitar", "id=usuario", "professor"], ["Digitar", "id=senha", "nota10"], ["Clicar", "id=entrar", ""], ["Verificar título", "", "Escola Nota10 — Alunos"], ["Verificar visível", "id=lista", ""]] });
   DC.montar(document.getElementById("dcPratica"), { url: SITE + "/v1/", suites: [{ nome: "Smoke", casos: ["Site abre", "Login válido"] }, { nome: "Regressão", casos: ["Média 6 aprova", "Nota 11 dá erro", "Média 6,8,4 = 6,0"] }], suiteSel: 1, casoSel: 2, caso: "Média 6,8,4 = 6,0", etapas: [["Abrir página", "componente-media.html", ""], ["Digitar", "id=n1", "6"], ["Digitar", "id=n2", "8"], ["Digitar", "id=n3", "4"], ["Clicar", "id=calcular", ""], ["Verificar texto", "id=situacao", "Aprovado"]] });
-
-  /* Mapa de impacto */
-  const DEP = { login: ["cadastro"], cadastro: ["boletim"], notas: ["media"], media: ["boletim"], boletim: ["email", "relatorio"], email: [], relatorio: [] };
-  const NOMES = { login: "Login", cadastro: "Cadastro de aluno", notas: "Lançar notas", media: "Cálculo da média", boletim: "Boletim", email: "E-mail para os pais", relatorio: "Relatório" };
-  let mapaT = [];
-  document.querySelectorAll("#grafo .no").forEach(g => g.addEventListener("click", e => {
-    pare(e); mapaT.forEach(clearTimeout); mapaT = [];
-    document.querySelectorAll("#grafo .no").forEach(x => x.classList.remove("mud", "afe"));
-    document.querySelectorAll("#grafo line").forEach(l => l.classList.remove("on"));
-    const ini = g.dataset.n; g.classList.add("mud");
-    let fila = [ini], nivel = 0; const vistos = new Set([ini]);
-    while (fila.length) {
-      const prox = [];
-      fila.forEach(n => DEP[n].forEach(d => {
-        mapaT.push(setTimeout(() => {
-          document.querySelector(`#grafo line[data-de="${n}"][data-para="${d}"]`).classList.add("on");
-          document.querySelector(`#grafo .no[data-n="${d}"]`).classList.add("afe");
-        }, 400 + nivel * 500));
-        if (!vistos.has(d)) { vistos.add(d); prox.push(d); }
-      }));
-      fila = prox; nivel++;
-    }
-    const afetados = [...vistos].filter(n => n !== ini).map(n => NOMES[n]);
-    document.getElementById("mapaTit").textContent = "Mudou: " + NOMES[ini];
-    document.getElementById("mapaTxt").innerHTML = afetados.length
-      ? `Retestar também: <b>${afetados.join(", ")}</b>. O resto pode ficar para a regressão completa.`
-      : "Ninguém depende deste módulo: retestar só ele (e rodar o smoke).";
-  }));
-
-  /* Flaky */
-  document.getElementById("btnFlaky").onclick = e => {
-    pare(e);
-    const box = document.getElementById("bolasFlaky"); box.innerHTML = "";
-    const r = [1,1,0,1,1,1,0,1,1,1];
-    r.forEach((v, i) => setTimeout(() => {
-      const b = document.createElement("i"); box.appendChild(b);
-      requestAnimationFrame(() => b.classList.add(v ? "ok" : "x"));
-      if (i === r.length - 1) document.getElementById("txtFlaky").innerHTML = "<b>8 de 10.</b> Nada mudou no código. Esse teste não é confiável.";
-    }, i * 180));
-  };
-
-  /* Corrida serial × paralelo */
-  const DUR = [3,5,2,4,6,3,2,5,4,3,2,4,5,3,2,3];
-  const pistas = document.getElementById("pistas");
-  let corrT = [];
-  function corrida(w) {
-    corrT.forEach(clearTimeout); corrT = [];
-    const filas = Array.from({ length: w }, () => ({ t: 0, itens: [] }));
-    DUR.forEach((d, i) => { const f = filas.reduce((a, b) => (b.t < a.t ? b : a)); f.itens.push([i, f.t, d]); f.t += d; });
-    const total = Math.max(...filas.map(f => f.t));
-    const escala = 1040 / DUR.reduce((a, b) => a + b, 0);
-    pistas.innerHTML = filas.map((f, k) => `<div class="pista"><span class="w">W${k + 1}</span>${f.itens.map(([i, t0, d]) => `<span class="b" style="left:${60 + t0 * escala}px" data-w="${d * escala}" data-t0="${t0}">T${i + 1}</span>`).join("")}</div>`).join("");
-    const el = document.getElementById("tempoCorrida"); el.textContent = "0";
-    const passo = 120;
-    pistas.querySelectorAll(".b").forEach(b => corrT.push(setTimeout(() => b.style.width = b.dataset.w + "px", +b.dataset.t0 * passo)));
-    for (let s = 1; s <= total; s++) corrT.push(setTimeout(() => el.textContent = s, s * passo));
-    if (w > 1) corrT.push(setTimeout(() => confete(40), total * passo + 200));
-  }
-  document.querySelectorAll("#corrida [data-w]").forEach(b => b.onclick = e => {
-    pare(e); document.querySelectorAll("#corrida [data-w]").forEach(x => x.classList.toggle("at", x === b)); corrida(+b.dataset.w);
-  });
-
-  /* Comparador */
-  const CMP = [
-    ["7 · 8 · 9", "8,0 Aprovado", "8,00 Aprovado"],
-    ["6 · 6 · 6", "6,0 Aprovado", "6,00 Aprovado"],
-    ["6 · 8 · 4", "6,0 Aprovado", "5,99 Reprovado"],
-    ["9 · 9 · 10", "9,3 Aprovado", "9,33 Aprovado"],
-    ["5 · 4 · 4", "4,3 Reprovado", "4,33 Reprovado"],
-    ["10 · 0 · 2", "4,0 Reprovado", "4,00 Reprovado"]
-  ];
-  const tab = document.getElementById("tabComp");
-  tab.innerHTML = CMP.map(([n, a, b]) => `<tr><td>${n}</td><td>${a}</td><td>${b}</td><td class="st">—</td></tr>`).join("");
-  document.getElementById("btnComparar").onclick = e => {
-    pare(e);
-    tab.querySelectorAll("tr").forEach((tr, i) => setTimeout(() => {
-      const [, a, b] = CMP[i];
-      const igual = a === b, soArred = !igual && a.split(" ")[1] === b.split(" ")[1];
-      tr.className = igual ? "igual" : "dif";
-      tr.querySelector(".st").textContent = igual ? "✓ igual" : soArred ? "≈ formato" : "✗ DIFERENTE";
-    }, 250 + i * 300));
-    setTimeout(() => {
-      document.getElementById("veredito").innerHTML = "🔎 <b>6 + 8 + 4 = 18 ÷ 3 = 6,0.</b> O novo divide cada nota por 3 antes de somar, o computador chega em 5,999… e o sistema corta para 5,99: aluno reprovado — bug no <b>novo</b>. O resto é só formato (1 × 2 casas): combinem a regra antes de comparar.";
-    }, 300 + CMP.length * 300);
-  };
-
-
-  /* ===== revisão 2026-12 ===== */
-  const enche = (id, n, rot) => { document.getElementById(id).innerHTML = Array.from({ length: n }, (_, k) => `<i>${rot ? rot(k) : k + 1}</i>`).join(''); };
-  const espera = ms => new Promise(r => setTimeout(r, ms));
-
-  /* só reteste x regressão */
-  const RG = ['#12', 'média', 'boletim', 'situação', 'login', 'cadastro', 'lista', 'busca', 'e-mail', 'relatório'];
-  enche('rgA', 1, () => '#12'); enche('rgB', 10, k => RG[k]);
-  document.getElementById('rgA').style.gridTemplateColumns = '64px';
-  document.getElementById('rgAbtn').onclick = async e => { pare(e); const c = document.querySelector('#rgA i'), st = document.getElementById('rgAst');
-    c.className = 'run'; await espera(500); c.className = 'ok'; st.innerHTML = '✅ Bug #12 corrigido. Publicado!';
-    await espera(1200); st.innerHTML = '✅ Bug #12 corrigido. Publicado!<br>📞 <b>Segunda-feira:</b> “o boletim mostra 6,99 em vez de 7” e “alunos com 6 aparecem reprovados”. Quem achou foi o <b>usuário</b>.'; };
-  document.getElementById('rgBbtn').onclick = async e => { pare(e); const cs = [...document.querySelectorAll('#rgB i')], st = document.getElementById('rgBst'); cs.forEach(c => c.className = '');
-    for (let k = 0; k < 10; k++) { cs[k].className = 'run'; await espera(220); cs[k].className = (k === 2 || k === 3) ? 'nok' : 'ok'; }
-    st.innerHTML = '🛡️ Reteste ✅, mas a regressão pegou <b>2 falhas</b>: boletim e situação. A correção voltou para o dev <b>antes</b> de publicar.'; };
 
   /* jogo reteste x regressão */
   const RJ = [
@@ -779,44 +532,165 @@
     document.getElementById('rjPts').textContent = rjP + '/6'; rjOk = false;
     setTimeout(() => { rjI++; rjOk = true; ex.style.color = '';
       if (rjI >= RJ.length) { sit.innerHTML = `🏁 Fim! ${rjP} de 6.`; ex.textContent = 'Clique em um botão para jogar de novo.'; if (rjP >= 5) confete(60); }
-      else { sit.textContent = RJ[rjI][0]; ex.textContent = 'Reteste ou regressão?'; } }, 2200); });
+      else { sit.textContent = RJ[rjI][0]; ex.textContent = 'Reteste ou regressão?';   sit.classList.remove('pop2'); void sit.offsetWidth; sit.classList.add('pop2'); } }, 3200); });
 
-  /* orçamento de tempo */
-  const OR_AREA = k => k < 6 ? 'login' : k < 14 ? 'notas' : k < 20 ? 'cadastro' : k < 25 ? 'visual' : 'relatórios';
-  const OR_BUG = 11, OR_RISCO = k => k >= 6 && k < 14;
-  const OR = [
-    ['Tudo, em ordem', 'do caso 1 ao 30', () => [...Array(30).keys()]],
-    ['Smoke', '1 caso por área, só o básico', () => [0, 6, 14, 20, 25]],
-    ['Por risco', 'primeiro notas (risco alto), depois login', () => [...[6, 7, 8, 9, 10, 11, 12, 13], 0, 1, 2, 3, 4, 5]],
-    ['Análise de impacto', 'mudaram o cálculo: notas + boletim', () => [6, 7, 8, 9, 10, 11, 12, 13, 25, 26]]
-  ];
-  enche('orGrade', 30); document.querySelectorAll('#orGrade i').forEach((c, k) => { if (OR_RISCO(k)) c.classList.add('risco'); c.title = OR_AREA(k); });
-  const orE = document.getElementById('orEstr'); let orRodando = false;
-  OR.forEach(o => { const b = document.createElement('button'); b.innerHTML = `${o[0]}<small>${o[1]}</small>`;
-    b.onclick = async e => { pare(e); if (orRodando) return; orRodando = true; [...orE.children].forEach(x => x.classList.toggle('on', x === b));
-      const cs = [...document.querySelectorAll('#orGrade i')], ord = o[2](), st = document.getElementById('orSt'), rel = document.getElementById('orRel');
-      cs.forEach((c, k) => c.className = OR_RISCO(k) ? 'risco' : ''); let t = 0, achou = false;
-      for (const k of ord) { if (t >= 10) break; cs[k].className = 'run' + (OR_RISCO(k) ? ' risco' : ''); await espera(150); t++;
-        cs[k].className = (k === OR_BUG ? 'nok' : 'ok') + (OR_RISCO(k) ? ' risco' : ''); if (k === OR_BUG) achou = true; rel.innerHTML = `⏱️ ${t} / 10 min`; }
-      cs.forEach(c => { if (!c.classList.contains('ok') && !c.classList.contains('nok')) c.classList.add('pula'); });
-      rel.innerHTML = `⏱️ ${t} / 10 min · ${t} de 30 casos` + (t < 10 ? ` · <b>sobrou ${10 - t} min</b>` : '');
-      st.innerHTML = achou ? `✅ <b>${o[0]}</b>: achou o bug no cálculo de notas (caso 12) dentro dos 10 minutos.` : (o[0] === 'Smoke' ? `⚠️ <b>Smoke</b>: em 5 min o sistema liga e o básico funciona… mas o bug do caso 12 passou. Smoke não procura bug a fundo.` : `❌ <b>${o[0]}</b>: o tempo acabou no caso 10. O bug (caso 12) vai para os usuários.`);
-      st.style.color = achou ? 'var(--ok)' : 'var(--acento)'; if (achou) confete(30); orRodando = false; };
-    orE.append(b); });
+  /* ===== cenas animadas (dez/2026) ===== */
+  (() => {
+  const { virg, TE, LA, VE, pessoa, TI, boneco, REAL, g, papel, maq, visto, xis, SITE_M, VD, VM, laco, rodaDC } = D;
+  const $id = id => document.getElementById(id), CZ = "#cfd5d8", OKC = "#bfe8cd", VB = "0 0 640 440";
+  const chao = (y = 430, l = 616) => `<path d="M24 ${y} H${l}" stroke="#9aa5a8" stroke-width="5" stroke-linecap="round"/>`;
+  const gente = (x, y, cor, cl = "") => g(cl, x, y, `<g transform="translate(0 -166)">${pessoa(0, 50, 24, cor)}<circle cx="-8" cy="48" r="3" fill="${TI}"/><circle cx="8" cy="48" r="3" fill="${TI}"/></g>`);
+  const bug = `<path d="M-26 -14 L-40 -22 M-28 0 H-44 M-26 14 L-40 22 M26 -14 L40 -22 M28 0 H44 M26 14 L40 22" stroke="${TI}" stroke-width="5" stroke-linecap="round"/><ellipse rx="27" ry="31" fill="#C8102E" stroke="${TI}" stroke-width="4"/><path d="M0 -30 V30" stroke="${TI}" stroke-width="4"/><circle cy="-30" r="12" fill="${TI}"/>`;
+  const escudo = `<path d="M0 -190 L150 -132 V0 C150 100 80 160 0 196 C-80 160 -150 100 -150 0 V-132 Z" fill="#0A8A94" stroke="${TI}" stroke-width="10" stroke-linejoin="round"/><path d="M-66 6 L-18 54 L74 -50" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const lupa = (x, y) => `<g class="lupa" style="transform:translate(${x}px,${y}px)"><circle r="46" fill="#fff" fill-opacity=".45" stroke="${TI}" stroke-width="9"/><path d="M33 33 L66 66" stroke="${TI}" stroke-width="15" stroke-linecap="round"/></g>`;
+  const botoes = (id, at = "k") => document.querySelectorAll(`#${id} [data-${at}]`).forEach(b => b.onclick = e => { pare(e); Anima.rodar(id, +b.dataset[at]); });
+  const marca = (id, n, at = "k") => document.querySelectorAll(`#${id} [data-${at}]`).forEach(b => b.classList.toggle("on", +b.dataset[at] === n));
 
-  /* consertando o flaky */
-  enche('fxA', 10); enche('fxB', 10);
-  const FX_CARGA = [1.2, 2.4, 0.8, 1.6, 2.9, 1.1, 0.9, 2.2, 1.4, 1.0];
-  const fxRoda = async (id, modo) => { const cs = [...document.querySelectorAll('#' + id + ' i')], st = document.getElementById(id + 'st'); let tot = 0, falhas = 0;
-    cs.forEach(c => c.className = '');
-    for (let k = 0; k < 10; k++) { const carga = FX_CARGA[k]; cs[k].className = 'run'; await espera(160);
-      if (modo === 'pausa') { tot += 2; if (carga > 2) { falhas++; cs[k].className = 'nok'; } else cs[k].className = 'ok'; }
-      else { tot += carga; cs[k].className = 'ok'; }
-      cs[k].title = `página levou ${carga.toString().replace('.', ',')} s`; }
-    st.innerHTML = modo === 'pausa' ? `⏱️ ${tot} s no total · <b>${falhas} falha(s)</b> sem nenhum bug: a página levou mais de 2 s (execuções 2, 5 e 8). Rodou de novo? Pode passar.` : `⚡ ${tot.toFixed(1).replace('.', ',')} s no total · <b>10 de 10</b>. Esperou só o necessário em cada execução.`; };
-  document.getElementById('fxAbtn').onclick = e => { pare(e); fxRoda('fxA', 'pausa'); };
-  document.getElementById('fxBbtn').onclick = e => { pare(e); fxRoda('fxB', 'esp'); };
+  /* capa: um bug vira dois, até ligar a rede de proteção */
+  (() => { const cx = $id("bugsC"), P = [[1140, 360], [960, 220], [1300, 520]]; let n = 0;
+    const novo = k => { const b = document.createElement("button"); b.setAttribute("aria-label", "bug"); b.style.cssText = `left:${P[k][0]}px;top:${P[k][1]}px`; b.innerHTML = `<svg class="pal2" viewBox="-50 -50 100 100">${bug}</svg>`; cx.append(b);
+      b.onclick = e => { e.stopPropagation(); b.remove(); n++; if (n === 1) { novo(1); novo(2); } if (n === 3) { cx.innerHTML = `<div class="esd"><svg class="pal2" viewBox="-165 -200 330 410">${escudo}</svg></div>`; confete(70); } Anima.rodar("capa", ["", "arrumei um... apareceram dois!", "arrumei mais um...", "rede de proteção ligada!"][n]); }; };
+    novo(0); Anima.cena("capa", async (c, t) => { await c.espera(t ? 80 : 900); await c.digita($id("capaTerm"), "> " + (t || "achei um bug..."), 42); }, { repetir: false }); })();
 
+  const TRES = chao() + maq("média", 110) + maq("boletim", 320, 430, "m2") + maq("e-mail", 530, 430, "m3"), M3 = [".maq", ".m2", ".m3"];
+  const todas = (k, cor, t) => M3.forEach(m => { k.lamp(cor, m); if (t !== undefined) k.visor(t, m); });
+
+  /* consertou um, criou dois */
+  Anima.cena("gancho", laco(".dir", TRES + papel("a", "conserto", "#ffe28a") + visto("v", 110, 215) + xis("x2", 320, 215) + xis("x3", 530, 215), async (c, k) => {
+    todas(k, VD, "ok"); k.lamp(VM); k.visor("erro!"); k.diz("A média está com um bug."); await c.espera(1500); k.diz("O programador conserta…"); await k.leva(".a", [[320, 60], [110, 290]], 1300); k.visor("ok"); k.lamp(VD); k.poe(".v"); await c.espera(1100);
+    k.diz("…e outras <b>duas</b> peças quebram!"); for (const m of [".m2", ".m3"]) { k.lamp(VM, m); k.visor("erro!", m); k.q(m).classList.add("ruim2"); k.poe(m === ".m2" ? ".x2" : ".x3"); await c.espera(700); } }, VB), { repetir: false });
+
+  /* o que é regressão: toda mudança pode quebrar algo */
+  const mudou = (n, t, l1, l2, m) => async c => { c.$$(".tipo").forEach((e, k) => e.classList.toggle("agora", k === n)); await laco(".dir", TRES + papel("a", t, "#ffe28a") + xis("x", m === ".m2" ? 320 : 530, 215), async (c, k) => {
+    todas(k, VD, "ok"); k.diz(l1); await c.espera(900); await k.leva(".a", [[320, 60], [110, 290]], 1300); k.pula(".maq"); await c.espera(900); k.lamp(VM, m); k.visor("erro!", m); k.q(m).classList.add("ruim2"); k.poe(".x"); k.diz(l2); }, VB)(c); };
+  Anima.passos("definicao", [
+    async c => { c.$$(".tipo").forEach(e => e.classList.remove("agora")); await laco(".dir", TRES + lupa(110, 200) + visto("v1", 110, 110) + visto("v2", 320, 110) + visto("v3", 530, 110), async (c, k) => { todas(k, CZ); k.diz("Estas peças já funcionavam. E agora?"); for (const [i, m] of M3.entries()) { k.q(".lupa").style.transform = `translate(${110 + i * 210}px,340px)`; await c.espera(900); k.lamp(VD, m); k.visor("ok", m); k.poe(".v" + (i + 1)); } k.diz("Continua tudo certo!"); }, VB)(c); },
+    mudou(0, "conserto", "Consertaram a <b>média</b>.", "O <b>boletim</b> usa a média. Quebrou junto!", ".m2"),
+    mudou(1, "regra nova", "Criaram a regra da <b>Recuperação</b>.", "O <b>boletim</b> não conhece essa regra!", ".m2"),
+    mudou(2, "limpeza", "“Só arrumei o código, não mudei nada…”", "O <b>e-mail</b> parou de funcionar!", ".m3"),
+    mudou(3, "versão nova", "Atualizaram o navegador.", "O <b>e-mail</b> não abre mais!", ".m3")]);
+
+  /* reteste × regressão */
+  Anima.cena("reteste", async c => { const V = "0 0 640 310"; const q3 = chao(300) + maq("média", 110, 300) + maq("boletim", 320, 300, "m2") + maq("e-mail", 530, 300, "m3"); await Promise.all([
+    laco(".sA", chao(300) + maq("média", 320, 300) + lupa(560, 80) + visto("v", 480, 90), async (c, k) => { k.visor("erro!"); k.lamp(VM); k.diz("Este teste falhou. O bug foi consertado."); await c.espera(1700); k.visor("?"); k.lamp(CZ); k.diz("Roda <b>o mesmo teste</b> de novo…"); k.q(".lupa").style.transform = "translate(320px,200px)"; await c.espera(1400); k.visor("ok"); k.lamp(VD); k.poe(".v"); k.diz("Passou. O bug sumiu!"); }, V)(c),
+    laco(".sB", q3 + lupa(110, 60) + xis("x", 320, 70), async (c, k) => { k.visor("ok"); k.lamp(VD); k.diz("A média já está certa."); await c.espera(1500); k.diz("Agora olhamos <b>as outras peças</b>…"); k.q(".lupa").style.transform = "translate(320px,200px)"; await c.espera(1300); k.visor("erro!", ".m2"); k.lamp(VM, ".m2"); k.poe(".x"); k.diz("Achamos! O boletim quebrou."); await c.espera(1300); k.q(".lupa").style.transform = "translate(530px,200px)"; await c.espera(900); k.visor("ok", ".m3"); k.lamp(VD, ".m3"); }, V)(c)]); }, { repetir: false });
+
+  /* testar só o bug ou tudo? */
+  const RS = ["média", "boletim", "situação", "login", "lista"], RX = k => 150 + k * 277;
+  Anima.cena("regsim", async (c, n) => { const s = c.$(".fio"), f = c.$(".falaG"); marca("regsim", n);
+    s.innerHTML = `<svg class="pal2" viewBox="0 0 1408 340">${chao(320, 1384)}${RS.map((r, k) => maq(r, RX(k), 320, "p p" + k)).join("")}${RS.map((r, k) => visto("v" + k, RX(k), 80) + xis("x" + k, RX(k), 80)).join("")}${lupa(RX(0), 60)}</svg>`;
+    const q = x => s.querySelector(x), est = (k, ok) => { q(`.p${k} .visor`).textContent = ok ? "ok" : "erro!"; q(`.p${k} .visor`).style.fill = ok ? "#9be28f" : VM; q(`.p${k} .lamp`).style.fill = ok ? VD : VM; if (!ok) q(".p" + k).classList.add("ruim2"); q((ok ? ".v" : ".x") + k).classList.add("on"); };
+    s.querySelectorAll(".visor").forEach(v => v.textContent = "?"); q(".lupa").style.opacity = n === undefined ? 0 : 1; if (n === undefined) return;
+    const ate = n ? 5 : 1; f.textContent = "🔍 Testando…"; for (let k = 0; k < ate; k++) { q(".lupa").style.transform = `translate(${RX(k)}px,225px)`; await c.espera(1100); est(k, k !== 1 && k !== 2); }
+    q(".lupa").style.opacity = 0; if (n) { f.innerHTML = "🛡️ Achamos <b>2 erros antes</b> de publicar. Nenhum usuário foi prejudicado!"; confete(40); return; }
+    f.innerHTML = "✅ O bug sumiu. Pode publicar!"; await c.espera(2200); f.textContent = "📞 No dia seguinte, os usuários ligam…"; await c.espera(1400); est(1, 0); await c.espera(700); est(2, 0); f.innerHTML = "😱 O conserto quebrou o <b>boletim</b> e a <b>situação</b>. Quem achou foi o usuário!"; }, { repetir: false });
+  botoes("regsim");
+
+  /* v1, v2 e v3 no DEV CODE */
+  const VS = [["v1", [[6, "Aprovado"], [2, "Reprovado"]], "✅ <b>v1:</b> tudo passa. Este é o nosso ponto de partida."],
+    ["v2", [[6, "Recuperação"], [2, "Reprovado"], [5, "Recuperação"]], "💥 <b>Regressão!</b> A regra nova funciona, mas quem tirou 6 agora cai em Recuperação."],
+    ["v3", [[6, "Aprovado"], [2, "Reprovado"], [5, "Recuperação"]], "🏆 <b>v3:</b> a regra nova funciona e as antigas também!"]];
+  const ESP = { 6: "Aprovado", 2: "Reprovado", 5: "Recuperação" }, NC = v => `${v} → ${ESP[v]}`, sim = $id("dcSim");
+  const simM = (n, k, st = []) => { const [v, cs] = VS[n], x = cs[k][0]; DC.montar(sim, { url: SITE + "/" + v + "/", suites: [{ nome: "Regressão", casos: cs.map(z => NC(z[0])) }], casoSel: k, caso: NC(x), etapas: [["Abrir página", "componente-media.html", ""], ["Digitar", "id=n1", x], ["Digitar", "id=n2", x], ["Digitar", "id=n3", x], ["Clicar", "id=calcular", ""], ["Verificar texto", "id=situacao", ESP[x]]] }); sim.querySelectorAll(".dc-caso").forEach((e, i) => st[i] && e.classList.add(st[i])); };
+  simM(0, 0);
+  Anima.cena("simulador", async (c, n) => { const site = c.$(".site .cp"), f = c.$(".falaG"), W = "#simulador .site "; marca("simulador", n); simM(n || 0, 0); site.innerHTML = SITE_M; c.$(".end").textContent = VS[n || 0][0] + "/componente-media.html"; if (n === undefined) return;
+    const st = []; for (const [k, [x, saiu]] of VS[n][1].entries()) { simM(n, k, st); site.innerHTML = SITE_M; f.innerHTML = `🤖 Caso ${k + 1} de ${VS[n][1].length}: média ${x} deve dar <b>${ESP[x]}</b>`; await c.espera(400); const dg = z => () => c.preenche(W + ".n" + z, String(x));
+      const mal = await rodaDC(c, sim, [() => c.espera(300), dg(1), dg(2), dg(3), async () => { await c.clica(W + ".bt"); site.querySelector(".med").textContent = "Média: " + virg(x); const s = site.querySelector(".sit2"); s.textContent = saiu; s.className = "sit2 " + ({ Aprovado: "ap", Reprovado: "re" }[saiu] || "rc"); await c.espera(400); }, async () => { const s = site.querySelector(".sit2"); s.classList.add("foco"); await c.espera(900); if (saiu !== ESP[x]) return `Texto diferente. Esperado: "${ESP[x]}"; encontrado: "${saiu}".`; }]);
+      st.push(mal ? "falhou" : "passou"); await c.espera(mal ? 2600 : 800); }
+    f.innerHTML = VS[n][2]; if (n === 2) confete(60); }, { repetir: false });
+  botoes("simulador");
+
+  /* quando rodar: cada mudança liga a máquina */
+  Anima.cena("quando", laco(".esq", chao() + g("bo", 110, 430, boneco("base")) + `<g transform="translate(400 430) scale(1.45)">${maq("regressão", 0, 0)}</g>` + ["bug consertado", "tela nova", "código limpo", "navegador novo", "servidor novo", "entrega!"].map((t, k) => papel("a" + k, t, "#ffe28a")).join("") + visto("v", 575, 120), async (c, k) => { const ts = c.$$(".tipo"); for (let i = 0; i < 6; i++) { ts.forEach((t, z) => t.classList.toggle("agora", z === i)); k.visor(""); k.lamp(CZ); k.tira(".v"); k.diz("Algo mudou…"); await k.leva(".a" + i, [[170, 60], [300, 60], [400, 240]], 1300); k.pula(".bo"); k.visor("rodando"); k.diz("…roda a regressão!"); await c.espera(900); k.visor("tudo ok"); k.lamp(VD); k.poe(".v"); await c.espera(1100); } }, VB, 600), { repetir: false });
+
+  /* rodar todos ou alguns */
+  const T20 = [...Array(20).keys()];
+  document.querySelector("#selecao .linhas").innerHTML = [["Todos", "Mais seguro. Mas demora muito.", T20], ["Por risco", "O que dá mais prejuízo: login, notas, dinheiro.", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]], ["Por impacto", "Só o que usa a peça que mudou.", [4, 5, 6, 7, 8, 9]], ["Por prioridade", "Do mais importante até o tempo acabar.", [0, 1, 2, 3, 4, 5, 6, 7]], ["Smoke", "O básico: o sistema liga?", [0, 10, 15]]].map(([a, b, q], k) => `<div class="linha" data-s="${k + 1}"><h3>${a}</h3><p>${b}</p><div class="q20">${T20.map(z => `<i ${q.includes(z) ? `class="on" style="animation-delay:${300 + q.indexOf(z) * 60}ms"` : ""}></i>`).join("")}</div></div>`).join("");
+
+  /* 10 minutos */
+  const AR = [["login", 6], ["notas", 8], ["cadastro", 6], ["visual", 5], ["boletim", 5]], BG = 11, faixa = (a, b) => Array.from({ length: b - a }, (_, k) => a + k);
+  const OD = [[faixa(0, 30), "❌ O tempo acabou no teste 10. O bug estava no 12!"], [[0, 6, 14, 20, 25], "⚠️ O sistema liga, mas o bug passou. O smoke não procura a fundo."], [[...faixa(6, 14), 0, 1], "✅ Começou pelas <b>notas</b>, que dão mais prejuízo. Achou o bug!"], [[...faixa(6, 14), 25, 26], "✅ Testou as <b>notas</b> e o <b>boletim</b>, que usa as notas. Achou o bug!"]];
+  Anima.cena("orcam", async (c, n) => { marca("orcam", n, "e"); let z = 0; const qd = c.$(".quadro"), f = c.$(".falaG"); qd.innerHTML = `<div class="areas">${AR.map(([a, t]) => `<div class="area"><b>${a}</b>${faixa(0, t).map(() => `<i data-t="${z++}"></i>`).join("")}</div>`).join("")}</div><div class="tp"><b>10</b>minutos</div>`; if (n === undefined) return;
+    const cs = [...qd.querySelectorAll("i")], r = qd.querySelector(".tp b"); let t = 10, achou = 0; f.textContent = "⏱️ Rodando…"; for (const k of OD[n][0]) { if (!t) break; cs[k].className = "run"; await c.espera(420); t--; r.textContent = t; const mal = k === BG; cs[k].className = mal ? "nok" : "ok"; cs[k].textContent = mal ? "✗" : "✓"; achou = achou || mal; }
+    await c.espera(500); if (!achou) { cs[BG].className = "esq"; cs[BG].textContent = "✗"; } else confete(40); f.innerHTML = OD[n][1]; }, { repetir: false });
+  botoes("orcam", "e");
+
+  /* mexi aqui: o que testar? */
+  const PM = [["NOTAS", 30, 40], ["MÉDIA", 390, 40], ["BOLETIM", 750, 40], ["E-MAIL", 1110, 40], ["LOGIN", 30, 216], ["LISTA", 390, 216]], US = { 0: 1, 1: 2, 2: 3, 4: 5 }, RECT = 268;
+  Anima.cena("mapa", async (c, n) => { const s = c.$(".fio"), f = c.$(".falaG"); s.innerHTML = `<svg class="pal2" viewBox="0 0 1408 344">${Object.entries(US).map(([a, b]) => { const x = PM[a][1] + RECT, y = PM[a][2] + 52; return `<path class="st s${a}" d="M${x + 12} ${y} H${PM[b][1] - 16} M${PM[b][1] - 36} ${y - 18} L${PM[b][1] - 14} ${y} L${PM[b][1] - 36} ${y + 18}" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`; }).join("")}${PM.map(([t, x, y], k) => `<g class="pc c${k}" data-n="${k}" transform="translate(${x} ${y})"><rect width="${RECT}" height="104" rx="16" fill="#0A8A94" stroke="${TI}" stroke-width="5"/><text x="134" y="66">${t}</text></g>`).join("")}</svg>`;
+    s.querySelectorAll(".pc").forEach(p => p.addEventListener("click", e => { pare(e); Anima.rodar("mapa", +p.dataset.n); })); if (n === undefined) return;
+    const pinta = (k, cor) => { const r = s.querySelector(`.c${k} rect`); r.style.fill = cor; r.animate([{ transform: "none" }, { transform: "translateY(-14px)" }, { transform: "none" }], { duration: 380 / Anima.vel }); };
+    PM.forEach((_, k) => s.querySelector(`.c${k} rect`).style.fill = "#8b979b"); pinta(n, "#C8102E"); f.innerHTML = `🔧 Você mudou: <b>${PM[n][0]}</b>.`; let k = n; const l = []; while (k in US) { await c.espera(700); s.querySelector(".s" + k).classList.add("on"); await c.espera(450); k = US[k]; pinta(k, "#E08A1E"); l.push(PM[k][0]); }
+    await c.espera(500); f.innerHTML = `🔧 Você mudou <b>${PM[n][0]}</b>. ` + (l.length ? `Teste também: <b>${l.join(" e ").replace(/ e (?=.* e )/g, ", ")}</b>. O resto pode esperar.` : "Nenhuma peça usa esta. Teste só ela!"); }, { repetir: false });
+
+  /* suítes no DEV CODE */
+  const oEl = $id("dcOrg"), E6 = [["Abrir página", "componente-media.html", ""], ["Digitar", "id=n1", "6"], ["Digitar", "id=n2", "6"], ["Digitar", "id=n3", "6"], ["Clicar", "id=calcular", ""], ["Verificar texto", "id=situacao", "Aprovado"]];
+  const org = async (c, bt, qs) => { DC.montar(oEl, { url: SITE + "/v1/", suites: [{ nome: "Smoke", casos: ["Site abre", "Login válido"] }, { nome: "Regressão", casos: ["Média 6 aprova", "Nota 11 dá erro", "Média 6,8,4 = 6,0"] }, { nome: "Cadastro", casos: ["Aparece na lista"] }], suiteSel: 1, casoSel: 0, caso: "Média 6 aprova", etapas: E6 }); c.$$(".cmd").forEach((e, k) => e.style.borderColor = ""); if (!qs) return;
+    oEl.querySelector(`[data-b="${bt}"]`)?.classList.add("on"); DC.status(oEl, "Executando…", "info"); const cs = [...oEl.querySelectorAll(".dc-caso")]; cs.forEach(x => x.classList.remove("sel")); for (const k of qs) { cs[k].classList.add("sel"); await c.espera(750); cs[k].classList.remove("sel"); cs[k].classList.add("passou"); } DC.status(oEl, `Execução concluída: ${qs.length} casos, todos passaram.`, "ok"); };
+  Anima.passos("organizar", [c => org(c), c => org(c, "suite", [0, 1]), c => org(c, "suite", [2, 3, 4]), c => org(c, "tudo", [0, 1, 2, 3, 4, 5]), async c => { await org(c); const ls = [...oEl.querySelectorAll(".dc-row")]; for (const [k, l] of ls.entries()) { l.classList.add("rodando"); await c.espera(450); l.classList.remove("rodando"); l.classList.add(k === 3 ? "pulado" : "passou"); } DC.status(oEl, "Execução concluída: 5 etapas passaram, 1 pulada.", "ok"); }]);
+
+  /* relatório: os números contam */
+  Anima.cena("relatorio", async c => { const ns = c.$$(".met b"), al = [42, 40, 1, 1, 18], pre = c.$(".rel pre"); ns.forEach(n => n.textContent = "0"); pre.style.visibility = "hidden"; await c.espera(500); $id("relP").style.width = "95%"; $id("relF").style.width = "2.5%"; await Promise.all(al.map((a, k) => c.num(ns[k], 0, a, 1300, k === 4 ? v => Math.round(v) + " s" : undefined))); await c.espera(400); pre.style.visibility = ""; await c.digita(pre, undefined, 28); });
+
+  /* instável */
+  const fl = (n, h, fn, vb = VB) => async c => { c.$$(".tipo").forEach((t, k) => t.classList.toggle("agora", k === n)); await laco(".esq", h, fn, vb)(c); };
+  const bolas = fl(-1, chao() + g("bo", 120, 430, boneco("base")) + maq("mesmo teste", 340) + [0, 1, 2, 3, 4, 5].map(k => (k === 2 || k === 4 ? xis : visto)("b" + k, 90 + k * 92, 90)).join(""), async (c, k) => { k.diz("O mesmo teste, seis vezes. Nada mudou."); for (let i = 0; i < 6; i++) { const mal = i === 2 || i === 4; k.pula(".bo"); k.visor("rodando"); k.lamp(CZ); await c.espera(450); k.visor(mal ? "falhou" : "passou"); k.lamp(mal ? VM : VD); k.poe(".b" + i); await c.espera(450); } k.diz("Passou 4 e falhou 2. <b>Dá para confiar?</b>"); });
+  Anima.passos("flaky", [bolas,
+    fl(0, chao() + g("bo", 120, 430, boneco("base")) + maq("página", 440) + `<text class="tq" x="280" y="110" style="font-size:80px">0 s</text>` + xis("x", 280, 210), async (c, k) => { k.visor("abrindo…"); k.diz("O robô espera 2 segundos."); for (const t of [1, 2]) { await c.espera(800); k.q(".tq").textContent = t + " s"; } k.pula(".bo"); k.poe(".x"); k.diz("Clicou, mas o botão <b>ainda não apareceu</b>!"); await c.espera(1200); k.q(".tq").textContent = "3 s"; k.visor("[ botão ]"); k.lamp(VD); k.diz("Só apareceu com 3 segundos. Tarde demais."); }),
+    fl(1, chao() + maq("1 · login", 160) + maq("2 · lista", 480, 430, "m2") + visto("v", 480, 200) + xis("x", 480, 200), async (c, k) => { k.diz("Depois do login, a lista abre."); k.visor("ok"); k.lamp(VD); await c.espera(900); k.visor("ok", ".m2"); k.lamp(VD, ".m2"); k.poe(".v"); await c.espera(1700); k.tira(".v"); k.visor(""); k.lamp(CZ); k.visor("?", ".m2"); k.lamp(CZ, ".m2"); k.diz("E se a lista rodar <b>sozinha</b>?"); await c.espera(1400); k.visor("sem login", ".m2"); k.lamp(VM, ".m2"); k.poe(".x"); k.diz("Falhou. Ela precisava do outro caso."); }),
+    fl(2, chao() + g("bo", 120, 430, boneco("base")) + g("sv", 500, 430, REAL.server) + `<path class="cb" d="M190 390 H430" stroke="${TI}" stroke-width="9" stroke-dasharray="4 13" stroke-linecap="round"/>` + papel("a", "abrir site") + xis("x", 310, 390), async (c, k) => { k.diz("O robô pede a página…"); await k.leva(".a", [[170, 260], [310, 200]], 1100, false); k.q(".cb").style.opacity = .15; k.poe(".x"); k.q(".a").classList.remove("on"); k.diz("A internet caiu! O teste falhou <b>sem ter bug</b>."); }),
+    fl(3, chao() + `<rect x="150" y="60" width="430" height="340" rx="16" fill="#fff" stroke="${TI}" stroke-width="6"/><path d="M150 110 H580" stroke="${TI}" stroke-width="5"/><g class="bb" style="transition:transform .8s"><rect x="180" y="150" width="170" height="60" rx="10" fill="#C8102E"/><text x="265" y="189" style="fill:#fff">Salvar</text></g><g class="alvo" style="transition:opacity .3s;opacity:0"><circle cx="265" cy="180" r="50" fill="none" stroke="#E08A1E" stroke-width="9"/></g>` + visto("v", 265, 270) + xis("x", 265, 270), async (c, k) => { k.diz("O robô decorou: “o primeiro botão de cima”."); k.q(".alvo").style.opacity = 1; await c.espera(900); k.poe(".v"); await c.espera(1300); k.tira(".v"); k.diz("Mudaram o botão de lugar…"); k.q(".bb").style.transform = "translate(190px,150px)"; await c.espera(1500); k.poe(".x"); k.diz("Clicou no vazio! Com <b>id=salvar</b>, ele acharia."); }),
+    bolas]);
+
+  /* pausar ou esperar */
+  const CG = [1, 3, 1.5, 2.5, 1], PX = 280, X0 = 150;
+  Anima.cena("flakyfix", async (c, n) => { const s = c.$(".fio"), f = c.$(".falaG"); marca("flakyfix", n);
+    s.innerHTML = `<svg class="pal2" viewBox="0 0 1408 344">${CG.map((t, k) => `<g transform="translate(0 ${34 + k * 58})"><text x="70" y="32">${k + 1}ª vez</text><rect x="${X0}" width="1110" height="44" rx="8" fill="#fff"/><rect class="r${k}" x="${X0}" width="0" height="44" rx="8" fill="#7fb7bd"/><text class="t${k}" x="${X0 + t * PX + 14}" y="31" style="text-anchor:start"></text><g transform="translate(1300 22) scale(.62)">${visto("v" + k, 0, 0)}${xis("x" + k, 0, 0)}</g></g>`).join("")}${n === 0 ? `<path d="M${X0 + 2 * PX} 8 V322" stroke="#C8102E" stroke-width="5" stroke-dasharray="12 9"/><text x="${X0 + 2 * PX}" y="0" dy="14" dx="70" style="fill:#C8102E">2 s: clica</text>` : ""}</svg>`;
+    const q = x => s.querySelector(x); if (n === undefined) { CG.forEach((t, k) => { q(".r" + k).setAttribute("width", t * PX); q(".t" + k).textContent = `botão apareceu: ${String(t).replace(".", ",")} s`; }); return; }
+    f.textContent = n ? "👀 O robô olha a página e clica assim que o botão aparece…" : "⏸️ O robô sempre clica com 2 segundos…"; await c.espera(900);
+    for (const [k, t] of CG.entries()) { const ps = 18; for (let i = 1; i <= ps; i++) { q(".r" + k).setAttribute("width", t * PX * i / ps); await c.espera(t * 38); } const mal = n === 0 && t > 2; if (n === 0 && t < 2) q(".t" + k).setAttribute("x", X0 + 2 * PX + 18); q(".t" + k).textContent = n ? "apareceu: clicou!" : mal ? "apareceu tarde" : "esperou à toa"; q((mal ? ".x" : ".v") + k).classList.add("on"); await c.espera(450); }
+    f.innerHTML = n ? "✅ <b>5 de 5!</b> Gastou 9 segundos. Só espera o necessário." : "❌ <b>Falhou 2 vezes sem ter bug.</b> E gastou 10 segundos."; if (n) confete(40); }, { repetir: false });
+  botoes("flakyfix");
+
+  /* fila de testes */
+  Anima.cena("impacto2", async c => { const s = c.$(".umavez"), f = c.$(".falaG"), NT = ["Login", "Média", "Boletim", "E-mail", "Lista", "Cadastro", "Senha"], pos = i => [490 - i * 185, 215];
+    const zona = (x, t) => `<text x="${x}" y="52" style="font-size:28px">${t}</text>`;
+    s.innerHTML = `<svg class="pal2" viewBox="0 0 1408 420">${zona(305, "Testes esperando")}${zona(760, "1 navegador")}${zona(1045, "Prontos")}${zona(1275, "Tempo")}<rect x="620" y="90" width="280" height="250" rx="16" fill="#fff" stroke="${TI}" stroke-width="6"/><path d="M620 138 H900" stroke="${TI}" stroke-width="5"/><circle cx="646" cy="114" r="8" fill="#ff5f57"/><circle cx="672" cy="114" r="8" fill="#ffbd2e"/><circle cx="698" cy="114" r="8" fill="#28c840"/><text class="st" x="760" y="318" style="font-size:24px"></text>${NT.map((t, k) => `<g class="ct" style="transform:translate(${pos(k)[0]}px,215px);opacity:${k < 3 ? 1 : 0}"><rect x="-80" y="-42" width="160" height="84" rx="12" fill="#ffe28a" stroke="${TI}" stroke-width="5"/><text y="10" style="font-size:28px">${t}</text></g>`).join("")}<text class="np" x="1045" y="235" style="fill:#1f9d55;font:400 84px/1 var(--tit)">0</text><text x="1045" y="290" style="font-size:24px">de 2.000</text><text class="nm" x="1275" y="235" style="fill:#C8102E;font:400 110px/1 var(--tit)">0</text><text x="1275" y="290" style="font-size:24px">minutos</text></svg>`;
+    const cs = [...s.querySelectorAll(".ct")], st = s.querySelector(".st"), np = s.querySelector(".np"), nm = s.querySelector(".nm"), vai = (e, x, o) => { e.style.transform = `translate(${x}px,215px)`; e.style.opacity = o; };
+    await c.espera(1500);
+    for (let i = 0; i < 4; i++) { cs.forEach((e, k) => { const p = k - i - 1; if (p === -1) vai(e, 760, 1); else if (p >= 0) vai(e, pos(p)[0], p < 3 ? 1 : 0); }); st.textContent = "testando…"; if (i === 1) f.innerHTML = "Só cabe <b>um</b>. O próximo entra quando o outro sai."; await c.espera(i < 2 ? 1500 : 800); st.textContent = "✓ passou"; await c.espera(500); vai(cs[i], 1000, 0); np.textContent = i + 1; st.textContent = ""; await c.espera(400); }
+    f.innerHTML = "E são <b>2.000 testes</b>…"; st.textContent = "um por um…"; await Promise.all([c.num(np, 4, 2000, 3200, v => Math.round(v).toLocaleString("pt-BR")), c.num(nm, 0, 40, 3200)]); st.textContent = ""; cs.forEach(e => { e.style.opacity = 0; });
+    f.innerHTML = "😴 <b>40 minutos</b> esperando. E se <b>4 navegadores</b> trabalhassem juntos?"; });
+
+  /* corrida */
+  const raia = (y, h, qs, cl, l) => `<rect x="230" y="${y}" width="1000" height="${h}" rx="9" fill="#fff"/>${qs.map((t, i) => `<rect class="${cl}${i}" x="${236 + i * 124}" y="${y + 5}" width="0" height="${h - 10}" rx="7" fill="${["#0A8A94", "#E08A1E"][i % 2]}"/>`).join("")}<text x="${l ? 190 : 0}" y="${y + h / 2 + 8}" style="text-anchor:end">${l}</text>`;
+  Anima.cena("corrida", async (c, go) => { const s = c.$(".pista"), f = c.$(".falaG"); s.innerHTML = `<svg class="pal2" viewBox="0 0 1408 373"><text x="24" y="28" style="text-anchor:start;font-size:27px">Em fila: 1 navegador</text>${raia(42, 56, faixa(0, 8), "a", "nº 1")}<text class="ta" x="1315" y="84" style="font-size:44px">0 s</text><text x="24" y="146" style="text-anchor:start;font-size:27px">Ao mesmo tempo: 4 navegadores</text>${[0, 1, 2, 3].map(k => raia(160 + k * 52, 44, [0, 1], "b" + k + "_", "nº " + (k + 1))).join("")}<text class="tb" x="1315" y="280" style="font-size:44px">0 s</text>${visto("v", 1315, 330)}</svg>`; if (!go) return;
+    const q = x => s.querySelector(x); f.textContent = "🏁 Valendo!"; await c.espera(400);
+    for (let t = 0; t < 8; t++) { for (let i = 1; i <= 12; i++) { q(".a" + t).setAttribute("width", 118 * i / 12); if (t < 2) [0, 1, 2, 3].forEach(k => q(`.b${k}_${t}`).setAttribute("width", 118 * i / 12)); await c.espera(60); } q(".ta").textContent = t + 1 + " s"; if (t < 2) q(".tb").textContent = t + 1 + " s"; if (t === 1) { q(".v").classList.add("on"); f.innerHTML = "🏆 Os 4 navegadores já terminaram! A fila continua…"; } }
+    f.innerHTML = "Em fila: <b>8 segundos</b>. Ao mesmo tempo: <b>2 segundos</b>. São os mesmos 8 testes!"; confete(40); }, { repetir: false });
+  $id("corGo").onclick = e => { pare(e); Anima.rodar("corrida", 1); };
+
+  /* casos independentes */
+  const TA = "Escola Nota10 — Alunos", dA = $id("dcDep"), dB = $id("dcInd");
+  const inM = () => { DC.montar(dA, { url: SITE + "/v1/", lateral: false, caso: "A · Listar alunos", etapas: [["Abrir página", "alunos.html", ""], ["Verificar título", "", TA]] }); DC.montar(dB, { url: SITE + "/v1/", lateral: false, caso: "B · Listar alunos", etapas: [["Abrir página", "index.html", ""], ["Digitar", "id=usuario", "professor"], ["Digitar", "id=senha", "nota10"], ["Clicar", "id=entrar", ""], ["Verificar título", "", TA]] }); }; inM();
+  Anima.cena("indep", async (c, n) => { marca("indep", n); inM(); const f = c.$(".falaG"); if (n === undefined) return; f.textContent = n ? "Navegador limpo: ninguém fez login antes…" : "Outro caso já fez o login…"; await c.espera(900); const ok = () => c.espera(650);
+    await rodaDC(c, dA, [ok, async () => { await c.espera(650); if (n) return 'Título diferente. Esperado: "Escola Nota10 — Alunos"; encontrado: "Escola Nota10 — Login".'; }]); await rodaDC(c, dB, [ok, ok, ok, ok, ok]);
+    f.innerHTML = n ? "O caso A <b>falhou</b>: o site mandou o robô para o login. O caso B passa sempre!" : "Os dois passaram. Mas o caso A só passou por <b>sorte</b>. Agora rode sozinho!"; }, { repetir: false });
+  botoes("indep");
+
+  /* antigo × novo */
+  Anima.cena("sistemas", laco(".dir", chao() + `<path d="M320 100 L150 250 M320 100 L490 250" stroke="#9aa5a8" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/>` + maq("antigo", 150) + maq("novo", 490, 430, "m2") + [0, 1].map(z => ["7 · 8 · 9", "6 · 8 · 4"].map((t, i) => papel(`a${i}${z}`, t, "#ffe28a")).join("")).join("") + visto("v", 320, 340) + xis("x", 320, 340), async (c, k) => { for (const [i, a, b] of [[0, "8,0", "8,0"], [1, "6,0", "5,99"]]) { ["v", "x"].forEach(z => k.tira("." + z)); k.visor(""); k.visor("", ".m2"); k.lamp(CZ); k.lamp(CZ, ".m2"); k.diz("A mesma entrada vai para os dois."); await Promise.all([k.leva(`.a${i}0`, [[320, 60], [150, 225]], 1600), k.leva(`.a${i}1`, [[320, 60], [490, 225]], 1600)]); k.visor(a); k.visor(b, ".m2"); await c.espera(700); const ig = a === b; k.lamp(ig ? VD : VM); k.lamp(ig ? VD : VM, ".m2"); k.poe(ig ? ".v" : ".x"); k.diz(ig ? "Respostas iguais. <b>Certo!</b>" : "Respostas diferentes. <b>Tem bug em um deles!</b>"); await c.espera(2300); } }, VB, 900), { repetir: false });
+
+  /* ache a diferença */
+  const CP = [["7 · 8 · 9", "8,0 Aprovado", "8,00 Aprovado", "só o formato"], ["6 · 6 · 6", "6,0 Aprovado", "6,00 Aprovado", "só o formato"], ["6 · 8 · 4", "6,0 Aprovado", "5,99 Reprovado", "✗ DIFERENTE"], ["10 · 0 · 2", "4,0 Reprovado", "4,00 Reprovado", "só o formato"]];
+  Anima.cena("comparador", async (c, go) => { const tb = c.$("tbody"), f = c.$(".falaG"); tb.innerHTML = CP.map(l => `<tr><td>${l[0]}</td><td></td><td></td><td></td></tr>`).join(""); if (!go) return; f.textContent = "🤖 Rodando a mesma suíte nos dois…"; for (const [k, l] of CP.entries()) { const t = tb.rows[k]; await Promise.all([c.digita(t.cells[1], l[1], 45), c.digita(t.cells[2], l[2], 45)]); await c.espera(300); t.cells[3].textContent = l[3]; t.className = k === 2 ? "dif" : "igual"; await c.espera(k === 2 ? 1300 : 400); }
+    f.innerHTML = "6 + 8 + 4 = 18. Dividido por 3, dá <b>6</b>. O bug está no sistema <b>novo</b>: ele reprovou um aluno aprovado!"; }, { repetir: false });
+  $id("btnComparar").onclick = e => { pare(e); Anima.rodar("comparador", 1); };
+
+  /* relógio e desfile */
+  (() => { $id("pratica").insertAdjacentHTML("beforeend", '<div class="relogio">⏱️ <b id="rlV">90:00</b><button class="btnx verm" id="rlB">▶ Começar</button></div>'); let fim = 0, tm; const b = $id("rlB"), v = $id("rlV"); b.onclick = e => { pare(e); if (tm) { clearInterval(tm); tm = 0; b.textContent = "▶ Começar"; v.textContent = "90:00"; return; } fim = Date.now() + 90 * 6e4; b.textContent = "■ Zerar"; const f = () => { const s = Math.max(0, Math.round((fim - Date.now()) / 1000)); v.textContent = String(s / 60 | 0).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); if (!s) { clearInterval(tm); confete(90); } }; f(); tm = setInterval(f, 500); }; })();
+  document.querySelector("#fim .desfile").innerHTML = `<svg class="pal2" viewBox="0 0 840 200"><g class="an">${g("", 80, 190, boneco("base"))}</g><g transform="translate(200 105) scale(.42)">${escudo}</g>${[400, 540, 680].map(x => `<g class="an"><g transform="translate(${x} 150) rotate(90)">${bug}</g></g>`).join("")}</svg>`;
+  })();
   Deck.on("fim", { entra() { setTimeout(() => confete(80), 1800); } });
 </script>
 </body>
